@@ -1,21 +1,11 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import AppNavigator from './src/navigation/AppNavigator';
 
 export default function App() {
     return (
-        <View style={styles.container}>
-            <Text style={styles.text}>Hello World</Text>
-        </View>
+        <SafeAreaProvider>
+            <AppNavigator />
+        </SafeAreaProvider>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    text: {
-        textAlign: 'center',
-    },
-});
