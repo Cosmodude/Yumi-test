@@ -73,4 +73,9 @@ export type RootStackParamList = {
     Profile: undefined;
     Settings: undefined;
     Verification: undefined;
+    CreditOnboarding: undefined;
+    CreditVerifyWallet: undefined;
+    CreditVerifyIdentity: undefined;
+    CreditApproval: undefined;
+    CreditPayment: undefined;
 };

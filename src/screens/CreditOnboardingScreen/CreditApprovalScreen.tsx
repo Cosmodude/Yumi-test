@@ -105,7 +105,7 @@ const CreditApprovalScreen: React.FC<any> = ({ navigation }) => {
                 <TouchableOpacity
                     className="flex-1 ml-3 rounded-xl items-center justify-center"
                     style={{ backgroundColor: '#a3e635', height: 56 }}
-                    onPress={() => navigation.navigate('Cards')}
+                    onPress={() => navigation.navigate('CreditPayment')}
                 >
                     <Text className="text-black text-lg font-semibold">
                         Start Shopping
