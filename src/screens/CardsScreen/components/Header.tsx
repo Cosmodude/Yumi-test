@@ -17,6 +17,15 @@ export const Header: React.FC<HeaderProps> = ({ navigation }) => {
                     Add Card +
                 </Text>
             </TouchableOpacity>
+
+            <TouchableOpacity
+                className="bg-lime-400 rounded-xl p-4 items-center mt-3"
+                onPress={() => navigation.navigate('CreditOnboarding')}
+            >
+                <Text className="text-black text-lg font-semibold">
+                    Get Credit
+                </Text>
+            </TouchableOpacity>
         </View>
     );
 };
