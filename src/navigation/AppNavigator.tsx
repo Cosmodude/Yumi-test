@@ -13,6 +13,8 @@ import CreateCardScreen from '../screens/CreateCardScreen/CreateCardScreen';
 import CardDetailScreen from '../screens/CardDetailScreen/CardDetailScreen';
 import ProfileScreen from '../screens/ProfileScreen/ProfileScreen';
 import CreditOnboardingScreen from '../screens/CreditOnboardingScreen/CreditOnboardingScreen';
+import VerifyWalletScreen from '../screens/CreditOnboardingScreen/VerifyWalletScreen';
+import VerifyIdentityScreen from '../screens/CreditOnboardingScreen/VerifyIdentityScreen';
 import VerificationScreen from '../screens/VerificationScreen/VerificationScreen';
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -117,6 +119,14 @@ const AppNavigator = () => {
                 <Stack.Screen
                     name="CreditOnboarding"
                     component={CreditOnboardingScreen}
+                />
+                <Stack.Screen
+                    name="CreditVerifyWallet"
+                    component={VerifyWalletScreen}
+                />
+                <Stack.Screen
+                    name="CreditVerifyIdentity"
+                    component={VerifyIdentityScreen}
                 />
             </Stack.Navigator>
         </NavigationContainer>

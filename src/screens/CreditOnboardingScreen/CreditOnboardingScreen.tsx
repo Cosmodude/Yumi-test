@@ -73,9 +73,7 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
                 <TouchableOpacity
                     className="flex-1 ml-3 rounded-xl items-center justify-center"
                     style={{ backgroundColor: '#a3e635', height: 56 }}
-                    onPress={() => {
-                        /* TODO: proceed to next step */
-                    }}
+                    onPress={() => navigation.navigate('CreditVerifyWallet')}
                 >
                     <Text className="text-black text-lg font-semibold">
                         Issue Credit Card
