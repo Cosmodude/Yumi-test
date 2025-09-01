@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import CheckMark from './images/CheckMark';
-import { LIME_COLOR, BACKGROUND_LIGHT_COLOR } from '../constants/colors';
+import CheckMark from '../../../components/images/CheckMark';
+import { LIME_COLOR, BACKGROUND_LIGHT_COLOR } from '../../../constants/colors';
 
 interface BenefitItemProps {
     text: string;
