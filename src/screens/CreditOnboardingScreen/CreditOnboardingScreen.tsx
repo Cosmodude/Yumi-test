@@ -6,47 +6,48 @@ import {
     TouchableOpacity,
     ScrollView,
 } from 'react-native';
-
-const BenefitItem: React.FC<{ text: string }> = ({ text }) => (
-    <View className="bg-gray-900 rounded-2xl p-5 mb-5 flex-row items-center">
-        <View
-            className="w-8 h-8 rounded-full items-center justify-center mr-3"
-            style={{ backgroundColor: '#2ecc71' }}
-        >
-            <Text className="text-black text-xl">✓</Text>
-        </View>
-        <Text className="text-white text-base">{text}</Text>
-    </View>
-);
+import BenefitItem from '../../components/BenefitItem';
+import {
+    LIME_COLOR,
+    BACKGROUND_LIGHT_GRAY_COLOR,
+    TEXT_GRAY_COLOR,
+    TEXT_WHITE_COLOR,
+} from '../../constants/colors';
 
 const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
     return (
         <SafeAreaView className="flex-1 bg-black">
-            <ScrollView className="flex-1 px-4 pt-4">
+            <ScrollView className="flex-1 px-4 pt-2">
                 <View
-                    className="h-2 rounded-full mb-4"
-                    style={{ backgroundColor: '#3f3f46' }}
+                    className="h-2.5 rounded-full mb-4"
+                    style={{ backgroundColor: BACKGROUND_LIGHT_GRAY_COLOR }}
                 >
                     <View
-                        className="h-2 rounded-full"
-                        style={{ width: '15%', backgroundColor: '#a3e635' }}
+                        className="h-2.5 rounded-full"
+                        style={{ width: '15%', backgroundColor: LIME_COLOR }}
                     />
                 </View>
                 <View className="flex-row justify-between mb-8">
-                    <Text className="text-white text-base">Card Interface</Text>
-                    <Text className="text-gray-500 text-base">
+                    <Text style={{ color: TEXT_WHITE_COLOR, fontSize: 16 }}>
+                        Card Interface
+                    </Text>
+                    <Text style={{ color: TEXT_GRAY_COLOR, fontSize: 16 }}>
                         Verification
                     </Text>
-                    <Text className="text-gray-500 text-base">Approval</Text>
-                    <Text className="text-gray-500 text-base">Payment</Text>
+                    <Text style={{ color: TEXT_GRAY_COLOR, fontSize: 16 }}>
+                        Approval
+                    </Text>
+                    <Text style={{ color: TEXT_GRAY_COLOR, fontSize: 16 }}>
+                        Payment
+                    </Text>
                 </View>
 
                 {/* Title */}
                 <View className="items-center px-4 mb-6">
-                    <Text className="text-white text-2xl font-bold text-center mb-2">
+                    <Text className="text-white font-semibold text-2xl text-center mb-2">
                         Get credit card in 2 minutes — no paperwork
                     </Text>
-                    <Text className="text-gray-300 text-base text-center">
+                    <Text className="text-white text-sm text-center">
                         Quick zkKYC verification - no scan uploads required
                     </Text>
                 </View>
@@ -60,29 +61,29 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
             </ScrollView>
 
             {/* Footer buttons */}
-            <View className="flex-row justify-between px-4 pb-10 pt-2">
+            <View className="flex-row justify-between px-4 pb-6">
                 <TouchableOpacity
-                    className="flex-1 mr-3 rounded-xl items-center justify-center"
-                    style={{ backgroundColor: '#27272a', height: 56 }}
+                    className="flex-1 mr-4 rounded-xl items-center justify-center h-14"
+                    style={{
+                        backgroundColor: BACKGROUND_LIGHT_GRAY_COLOR,
+                    }}
                     onPress={() => navigation.goBack()}
                 >
-                    <Text className="text-white text-lg font-semibold">
-                        Back
-                    </Text>
+                    <Text className="text-white text-lg font-medium">Back</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                    className="flex-1 ml-3 rounded-xl items-center justify-center"
-                    style={{ backgroundColor: '#a3e635', height: 56 }}
+                    className="flex-1 rounded-xl items-center justify-center h-14"
+                    style={{ backgroundColor: LIME_COLOR }}
                     onPress={() => navigation.navigate('CreditVerifyWallet')}
                 >
-                    <Text className="text-black text-lg font-semibold">
+                    <Text className="text-black text-lg font-medium">
                         Issue Credit Card
                     </Text>
                 </TouchableOpacity>
             </View>
 
-            <View className="items-center pb-6">
-                <Text className="text-gray-400">Powered by Yumi</Text>
+            <View className="items-center pb-4">
+                <Text className="text-white">Powered by Yumi</Text>
             </View>
         </SafeAreaView>
     );
