@@ -7,6 +7,7 @@ import {
     ScrollView,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { AppKitButton } from '@reown/appkit-wagmi-react-native';
 
 const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
     return (
@@ -53,12 +54,12 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                     <TouchableOpacity
                         className="rounded-xl px-6 py-4"
                         style={{ backgroundColor: '#a3e635' }}
-                        onPress={() => {
-                        }}
+                        onPress={() => {}}
                     >
                         <Text className="text-black text-lg font-semibold">
                             Connect Wallet
                         </Text>
+                        <AppKitButton />
                     </TouchableOpacity>
                 </View>
             </ScrollView>

@@ -1,6 +1,5 @@
 {
+    "compilerOptions": {},
     "extends": "expo/tsconfig.base",
-    "compilerOptions": {
-        "strict": true
-    }
+    "include": ["**/*.ts", "**/*.tsx", "src/types/nativewind.d.ts"]
 }
