@@ -41,10 +41,10 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
                         key={index}
                         style={{
                             color:
-                                index <= currentStep
+                                index === currentStep
                                     ? TEXT_WHITE_COLOR
                                     : TEXT_GRAY_COLOR,
-                            fontSize: 16,
+                            fontSize: 14,
                         }}
                     >
                         {step}

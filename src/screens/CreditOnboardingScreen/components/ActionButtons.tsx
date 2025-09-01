@@ -10,6 +10,7 @@ interface ActionButtonsProps {
     onNext: () => void;
     backText?: string;
     nextText?: string;
+    footerText?: string;
 }
 
 const ActionButtons: React.FC<ActionButtonsProps> = ({
@@ -17,6 +18,7 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
     onNext,
     backText = 'Back',
     nextText = 'Next',
+    footerText = 'Powered by Yumi',
 }) => {
     return (
         <>
@@ -45,7 +47,7 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
             </View>
 
             <View className="items-center pb-4">
-                <Text className="text-white">Powered by Yumi</Text>
+                <Text className="text-white">{footerText}</Text>
             </View>
         </>
     );

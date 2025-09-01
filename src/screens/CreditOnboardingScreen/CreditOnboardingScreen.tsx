@@ -18,7 +18,7 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
                 />
 
                 {/* Title */}
-                <View className="items-center px-4 mb-6">
+                <View className="items-center pt-4 px-4 mb-6">
                     <Text className="text-white font-semibold text-2xl text-center mb-2">
                         Get credit card in 2 minutes — no paperwork
                     </Text>
@@ -37,7 +37,7 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
 
             <ActionButtons
                 onBack={() => navigation.goBack()}
-                onNext={() => navigation.navigate('CreditVerifyWallet')}
+                onNext={() => navigation.navigate('CreditVerifyIdentity')}
                 nextText="Issue Credit Card"
             />
         </SafeAreaView>
