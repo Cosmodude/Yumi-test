@@ -15,7 +15,7 @@ import {
 const queryClient = new QueryClient();
 
 // 1. Get projectId at https://dashboard.reown.com
-const projectId = 'e5cc6e33eb624943682b48a664d6b862';
+const projectId = process.env.EXPO_PUBLIC_WC_PROJECT_ID as string;
 
 // 2. Create config
 const metadata = {
