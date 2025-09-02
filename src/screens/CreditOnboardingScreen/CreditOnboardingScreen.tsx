@@ -39,6 +39,7 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
                 onBack={() => navigation.goBack()}
                 onNext={() => navigation.navigate('CreditVerifyIdentity')}
                 nextText="Issue Credit Card"
+                footerText="Powered by Yumi"
             />
         </SafeAreaView>
     );

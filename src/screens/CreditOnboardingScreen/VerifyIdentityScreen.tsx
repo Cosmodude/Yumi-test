@@ -6,7 +6,7 @@ import Identity from '../../components/images/Identity';
 const VerifyIdentityScreen: React.FC<any> = ({ navigation }) => {
     return (
         <SafeAreaView className="flex-1 bg-black">
-            <ScrollView className="flex-1 px-4 pt-4">
+            <View className="flex-1 px-4 pt-2">
                 <ProgressBar
                     steps={[
                         'Card Interface',
@@ -20,7 +20,7 @@ const VerifyIdentityScreen: React.FC<any> = ({ navigation }) => {
 
                 <View className="items-center mt-20 mb-12">
                     <View className="mb-6">
-                        <Identity  />
+                        <Identity />
                     </View>
                     <Text className="text-white text-2xl font-semibold mb-3 text-center">
                         Identity Verification
@@ -29,7 +29,7 @@ const VerifyIdentityScreen: React.FC<any> = ({ navigation }) => {
                         Quick zkKYC verification - no scan uploads required
                     </Text>
                 </View>
-            </ScrollView>
+            </View>
 
             <ActionButtons
                 onBack={() => navigation.goBack()}

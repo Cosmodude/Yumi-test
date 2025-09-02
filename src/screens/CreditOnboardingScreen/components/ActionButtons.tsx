@@ -11,6 +11,7 @@ interface ActionButtonsProps {
     backText?: string;
     nextText?: string;
     footerText?: string;
+    containerPaddingBottom?: number;
 }
 
 const ActionButtons: React.FC<ActionButtonsProps> = ({
@@ -18,12 +19,16 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
     onNext,
     backText = 'Back',
     nextText = 'Next',
-    footerText = 'Powered by Yumi',
+    footerText = '',
+    containerPaddingBottom = 16,
 }) => {
     return (
         <>
             {/* Footer buttons */}
-            <View className="flex-row justify-between px-4 pb-6">
+            <View
+                className="flex-row justify-between px-4"
+                style={{ paddingBottom: containerPaddingBottom, paddingTop: 8 }}
+            >
                 <TouchableOpacity
                     className="flex-1 mr-4 rounded-xl items-center justify-center h-14"
                     style={{
@@ -46,9 +51,11 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
                 </TouchableOpacity>
             </View>
 
-            <View className="items-center pb-4">
-                <Text className="text-white">{footerText}</Text>
-            </View>
+            {footerText ? (
+                <View className="items-center pb-4">
+                    <Text className="text-white">{footerText}</Text>
+                </View>
+            ) : null}
         </>
     );
 };
