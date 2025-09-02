@@ -1,117 +1,93 @@
 import React from 'react';
-import {
-    SafeAreaView,
-    View,
-    Text,
-    TouchableOpacity,
-    ScrollView,
-} from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { SafeAreaView, View, Text, ScrollView } from 'react-native';
+import { ProgressBar, ActionButtons } from './components';
+import ZapIcon from '../../components/images/ZapIcon';
+import { LIME_COLOR } from '../../constants/colors';
 
 const CreditApprovalScreen: React.FC<any> = ({ navigation }) => {
     return (
         <SafeAreaView className="flex-1 bg-black">
-            <ScrollView className="flex-1 px-4 pt-4">
-                <View
-                    className="h-2 rounded-full mb-4"
-                    style={{ backgroundColor: '#3f3f46' }}
-                >
-                    <View
-                        className="h-2 rounded-full"
-                        style={{ width: '70%', backgroundColor: '#a3e635' }}
-                    />
-                </View>
-                <View className="flex-row justify-between mb-8">
-                    <Text className="text-gray-500 text-base">
-                        Card Interface
-                    </Text>
-                    <Text className="text-gray-500 text-base">
-                        Verification
-                    </Text>
-                    <Text className="text-white text-base">Approval</Text>
-                    <Text className="text-gray-500 text-base">Payment</Text>
-                </View>
+            <View className="flex-1 px-4 pt-2">
+                <ProgressBar
+                    steps={[
+                        'Card Interface',
+                        'Verification',
+                        'Approval',
+                        'Payment',
+                    ]}
+                    currentStep={2}
+                    progressPercentage={70}
+                />
 
-                <View className="bg-gray-900 rounded-3xl p-6 mb-8">
-                    <View className="items-center mb-4">
-                        <View
-                            className="w-20 h-20 rounded-full items-center justify-center mb-4"
-                            style={{ backgroundColor: '#a3e635' }}
-                        >
-                            <Ionicons
-                                name="checkmark-done"
-                                size={36}
-                                color="#000"
-                            />
-                        </View>
-                        <Text className="text-white text-2xl font-bold mb-1">
+                <View
+                    style={{ backgroundColor: '#141414' }}
+                    className="rounded-3xl p-6 mt-8 pb-14"
+                >
+                    <View className="items-center mb-6">
+                        <ZapIcon />
+                        <Text className="text-white text-2xl font-semibold mt-4 mb-2">
                             Approved!
                         </Text>
-                        <Text className="text-gray-300 text-sm text-center">
+                        <Text className="text-white text-sm text-center">
                             Your credit line has been approved instantly
                         </Text>
                     </View>
 
-                    <View className="bg-gray-800 rounded-2xl p-5">
+                    <View
+                        style={{ backgroundColor: '#1F1F1F' }}
+                        className="rounded-2xl p-5"
+                    >
                         <View className="flex-row justify-between items-center mb-4">
-                            <View>
-                                <Text className="text-gray-300 text-sm">
-                                    Credit Limit
-                                </Text>
-                            </View>
-                            <Text className="text-lime-400 text-lg font-semibold">
+                            <Text className="text-white text-sm font-semibold">
+                                Credit Limit
+                            </Text>
+                            <Text
+                                style={{ color: LIME_COLOR }}
+                                className="text-2xl font-medium"
+                            >
                                 $250
                             </Text>
                         </View>
 
-                        <View className="flex-row justify-between items-center mb-1">
-                            <Text className="text-gray-300 text-sm">
-                                Interest Rate
-                            </Text>
-                            <Text className="text-gray-100 text-base font-semibold">
-                                14% APR
-                            </Text>
+                        <View className="flex-row justify-between mb-4">
+                            <View className="justify-center">
+                                <Text className="text-white text-sm font-semibold">
+                                    Interest Rate
+                                </Text>
+                            </View>
+                            <View className="items-end">
+                                <Text className="text-white text-lg font-medium">
+                                    14% APR
+                                </Text>
+                                <Text className="text-gray-500 text-xs">
+                                    0% if repaid in 2 months
+                                </Text>
+                            </View>
                         </View>
-                        <Text className="text-gray-400 text-xs mb-4">
-                            0% if repaid in 2 months
-                        </Text>
 
                         <View
-                            style={{ height: 1, backgroundColor: '#4b5563' }}
+                            style={{ height: 1, backgroundColor: '#374151' }}
                         />
 
                         <View className="flex-row justify-between items-center mt-4">
-                            <Text className="text-gray-300 text-sm">
+                            <Text className="text-white text-sm font-semibold">
                                 Available Now
                             </Text>
-                            <Text className="text-gray-100 text-base font-semibold">
+                            <Text className="text-white text-lg font-medium">
                                 $250
                             </Text>
                         </View>
                     </View>
                 </View>
-            </ScrollView>
-
-            <View className="flex-row justify-between px-4 pb-10 pt-2">
-                <TouchableOpacity
-                    className="flex-1 mr-3 rounded-xl items-center justify-center"
-                    style={{ backgroundColor: '#27272a', height: 56 }}
-                    onPress={() => navigation.goBack()}
-                >
-                    <Text className="text-white text-lg font-semibold">
-                        Back
-                    </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                    className="flex-1 ml-3 rounded-xl items-center justify-center"
-                    style={{ backgroundColor: '#a3e635', height: 56 }}
-                    onPress={() => navigation.navigate('Root')}
-                >
-                    <Text className="text-black text-lg font-semibold">
-                        Start Shopping
-                    </Text>
-                </TouchableOpacity>
             </View>
+
+            <ActionButtons
+                onBack={() => navigation.goBack()}
+                onNext={() => navigation.navigate('Root')}
+                nextText="Continue"
+                backText="Back"
+                containerPaddingBottom={52}
+            />
         </SafeAreaView>
     );
 };

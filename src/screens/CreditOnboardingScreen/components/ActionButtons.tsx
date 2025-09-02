@@ -21,7 +21,7 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
     onNext,
     backText = 'Back',
     nextText = 'Next',
-    footerText = 'Powered by Yumi',
+    footerText = '',
     containerPaddingBottom = 24,
     nextDisabled = false,
     nextVariant = 'primary',
