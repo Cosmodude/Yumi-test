@@ -21,12 +21,8 @@ const projectId = 'e5cc6e33eb624943682b48a664d6b862';
 const metadata = {
     name: 'MobileCryptoCard',
     description: 'Crypto card management app',
-    url: 'https://your-app.com',
+    url: 'https://yumi.finance/',
     icons: ['https://your-app.com/icon.png'],
-    redirect: {
-        native: 'mobilecryptocard://',
-        universal: 'your-app-universal-link.com',
-    },
 };
 
 const chains = [mainnet, polygon, arbitrum] as const;

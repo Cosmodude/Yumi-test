@@ -12,6 +12,8 @@ interface ActionButtonsProps {
     nextText?: string;
     footerText?: string;
     containerPaddingBottom?: number;
+    nextDisabled?: boolean;
+    nextVariant?: 'primary' | 'ghost';
 }
 
 const ActionButtons: React.FC<ActionButtonsProps> = ({
@@ -19,9 +21,20 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
     onNext,
     backText = 'Back',
     nextText = 'Next',
-    footerText = '',
-    containerPaddingBottom = 16,
+    footerText = 'Powered by Yumi',
+    containerPaddingBottom = 24,
+    nextDisabled = false,
+    nextVariant = 'primary',
 }) => {
+    const nextBackgroundColor =
+        nextVariant === 'primary' ? LIME_COLOR : 'transparent';
+    const nextTextColor =
+        nextVariant === 'primary'
+            ? '#000000'
+            : nextDisabled
+            ? '#6B7280'
+            : '#FFFFFF';
+
     return (
         <>
             {/* Footer buttons */}
@@ -42,10 +55,17 @@ const ActionButtons: React.FC<ActionButtonsProps> = ({
                 </TouchableOpacity>
                 <TouchableOpacity
                     className="flex-1 rounded-xl items-center justify-center h-14"
-                    style={{ backgroundColor: LIME_COLOR }}
+                    style={{
+                        backgroundColor: nextBackgroundColor,
+                        opacity: nextDisabled ? 0.5 : 1,
+                    }}
                     onPress={onNext}
+                    disabled={nextDisabled}
                 >
-                    <Text className="text-black text-lg font-medium">
+                    <Text
+                        className="text-lg font-medium"
+                        style={{ color: nextTextColor }}
+                    >
                         {nextText}
                     </Text>
                 </TouchableOpacity>

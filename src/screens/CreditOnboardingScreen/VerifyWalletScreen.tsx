@@ -1,6 +1,7 @@
 import React from 'react';
 import { SafeAreaView, View, Text, ScrollView } from 'react-native';
-import { useAppKit } from '@reown/appkit-wagmi-react-native';
+import { useAppKit, useWalletInfo } from '@reown/appkit-wagmi-react-native';
+// import { useAppKitAccount } from '@reown/appkit/react';
 import {
     ProgressBar,
     ConnectionCard,
@@ -12,22 +13,21 @@ import WalletIcon from '../../components/images/WalletIcon';
 
 const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
     const { open } = useAppKit();
+    const { walletInfo } = useWalletInfo();
 
     const handleBankConnect = () => {
-        console.log('Connect bank account');
+        console.log('Connect bank account'); // TODO: integrate Plaid here
     };
 
     const handleWalletConnect = () => {
-        // Trigger AppKit modal
         open();
     };
 
+    const walletConnected = !!walletInfo;
+
     return (
         <SafeAreaView className="flex-1 bg-black">
-            <ScrollView
-                className="flex-1 px-4 pt-2"
-                contentContainerStyle={{ paddingBottom: 260 }}
-            >
+            <View className="flex-1 px-4 pt-2">
                 <ProgressBar
                     steps={[
                         'Card Interface',
@@ -55,22 +55,28 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                 <View>
                     <ConnectionCard
                         title="Bank Account"
-                        subtitle="Connect via Plaid"
+                        subtitle={'Connect via Plaid'}
                         customIcon={<BankIcon />}
                         onConnect={handleBankConnect}
                     />
                     <ConnectionCard
                         title="Crypto Wallet"
-                        subtitle="Connect your wallet"
+                        subtitle={
+                            walletConnected
+                                ? 'Connected'
+                                : 'Connect your wallet'
+                        }
                         customIcon={<WalletIcon />}
                         onConnect={handleWalletConnect}
                         isWallet={true}
+                        connectText={walletConnected ? 'Disconnect' : 'Connect'}
+                        buttonColor={walletConnected ? '#EF4444' : undefined}
                     />
 
                     {/* Insights Section */}
                     <InsightsSection />
                 </View>
-            </ScrollView>
+            </View>
 
             <ActionButtons
                 onBack={() => navigation.goBack()}
@@ -79,6 +85,8 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                 backText="Back"
                 footerText=""
                 containerPaddingBottom={64}
+                nextDisabled={!walletConnected}
+                nextVariant="ghost"
             />
         </SafeAreaView>
     );
