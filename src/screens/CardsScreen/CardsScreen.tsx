@@ -77,7 +77,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
         cardName: 'K Credit *3333',
         cardCategory: 'credit' as const,
         currency: 'USD',
-        balance: 0,
+        balance: 250, // Добавляем баланс $250
         cardNumber: '**** **** **** 3333',
         expiryDate: '12/25',
         cvv: '***',
@@ -85,7 +85,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
         backgroundColor: '#1a1a1a',
         status: 'active' as const,
         createdAt: new Date(),
-        creditLimit: 300,
+        creditLimit: 250,
         hasGreenButton: true,
     };
 
@@ -222,7 +222,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                         style={{ backgroundColor: LIME_COLOR }}
                     >
                         <Text className="text-black text-base font-medium">
-                            Credit Limit 300$ APY 14%
+                            Credit Limit 250$ APY 14%
                         </Text>
                     </TouchableOpacity>
                 )}

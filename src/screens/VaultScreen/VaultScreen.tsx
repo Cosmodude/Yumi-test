@@ -63,7 +63,7 @@ const VaultScreen: React.FC = () => {
         cardName: 'K Credit *3333',
         cardCategory: 'credit' as const,
         currency: 'USD',
-        balance: 0,
+        balance: 250,
         cardNumber: '**** **** **** 3333',
         expiryDate: '12/25',
         cvv: '***',
@@ -106,7 +106,7 @@ const VaultScreen: React.FC = () => {
                     }}
                     renderItem={({ item }) => (
                         <View className="items-center mb-8">
-                            <TouchableOpacity className="w-80 h-48 rounded-2xl overflow-hidden shadow-2xl">
+                            <TouchableOpacity className="w-80 h-48 rounded-2xl overflow-hidden shadow-2xl relative">
                                 <Image
                                     source={
                                         item.id === 'solana'
@@ -116,6 +116,15 @@ const VaultScreen: React.FC = () => {
                                     className="w-full h-full"
                                     resizeMode="cover"
                                 />
+
+                                {/* Баланс для KAST карточки */}
+                                {item.id === 'kast' && item.balance > 0 && (
+                                    <View className="absolute top-2 right-2 rounded-lg px-2 py-1">
+                                        <Text className="text-white text-2xl font-semibold">
+                                            ${item.balance}
+                                        </Text>
+                                    </View>
+                                )}
                             </TouchableOpacity>
                         </View>
                     )}
