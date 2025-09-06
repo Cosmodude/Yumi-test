@@ -51,7 +51,7 @@ const OrderCardScreen: React.FC<any> = ({ navigation }) => {
                 {/* Features */}
                 <View className="space-y-6 mb-14">
                     {/* Rewards Points */}
-                    <View className="flex-row items-start">
+                    <View className="flex-row items-center">
                         <View className="mr-4">
                             <RewardsIcon width={24} height={24} />
                         </View>
@@ -59,14 +59,14 @@ const OrderCardScreen: React.FC<any> = ({ navigation }) => {
                             <Text className="text-white text-base mb-1">
                                 Rewards points
                             </Text>
-                            <Text className="text-gray-400 text-sm">
+                            <Text className="text-white text-sm opacity-40">
                                 Earn 4% on all card spend in 2025
                             </Text>
                         </View>
                     </View>
 
                     {/* Instant Access */}
-                    <View className="flex-row items-start">
+                    <View className="flex-row items-center">
                         <View className="mr-4">
                             <InstantIcon width={24} height={24} />
                         </View>
@@ -74,14 +74,14 @@ const OrderCardScreen: React.FC<any> = ({ navigation }) => {
                             <Text className="text-white text-base  mb-1">
                                 Instant access
                             </Text>
-                            <Text className="text-gray-400 text-sm">
+                            <Text className="text-white text-sm opacity-40">
                                 Start spending instantly with a virtual card
                             </Text>
                         </View>
                     </View>
 
                     {/* Points Boost */}
-                    <View className="flex-row items-start">
+                    <View className="flex-row items-center">
                         <View className="mr-4">
                             <PointsIcon width={24} height={24} />
                         </View>
@@ -89,7 +89,7 @@ const OrderCardScreen: React.FC<any> = ({ navigation }) => {
                             <Text className="text-white text-base mb-1">
                                 Points boost
                             </Text>
-                            <Text className="text-gray-400 text-sm">
+                            <Text className="text-white opacity-40 text-sm">
                                 Earn KAST points on your staked SOL
                             </Text>
                         </View>
