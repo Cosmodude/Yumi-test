@@ -12,6 +12,7 @@ export interface DebitCard {
     backgroundColor: string;
     textColor: string;
     createdAt: Date;
+    hasGreenButton?: boolean;
 }
 
 export interface VerificationRequirement {
