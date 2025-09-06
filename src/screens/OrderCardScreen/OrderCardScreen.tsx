@@ -105,6 +105,7 @@ const OrderCardScreen: React.FC<any> = ({ navigation }) => {
                 <TouchableOpacity
                     className="rounded-2xl py-4 mb-6"
                     style={{ backgroundColor: LIME_COLOR }}
+                    onPress={() => navigation.navigate('CreditOnboarding')}
                 >
                     <Text className="text-black font-medium text-lg text-center">
                         Get card for Free
