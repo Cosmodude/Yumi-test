@@ -32,7 +32,10 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                     </View>
                 </TouchableOpacity>
 
-                <TouchableOpacity className="bg-white rounded-full px-4 py-2.5">
+                <TouchableOpacity
+                    className="bg-white rounded-full px-4 py-2.5"
+                    onPress={() => navigation.navigate('OrderCard')}
+                >
                     <Text className="text-black text-sm">Order a card</Text>
                 </TouchableOpacity>
             </View>

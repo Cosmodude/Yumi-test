@@ -16,6 +16,7 @@ import CreditOnboardingScreen from '../screens/CreditOnboardingScreen/CreditOnbo
 import VerifyWalletScreen from '../screens/CreditOnboardingScreen/VerifyWalletScreen';
 import VerifyIdentityScreen from '../screens/CreditOnboardingScreen/VerifyIdentityScreen';
 import CreditApprovalScreen from '../screens/CreditOnboardingScreen/CreditApprovalScreen';
+import OrderCardScreen from '../screens/OrderCardScreen/OrderCardScreen';
 
 import VerificationScreen from '../screens/VerificationScreen/VerificationScreen';
 
@@ -136,6 +137,7 @@ const AppNavigator = () => {
                     name="CreditApproval"
                     component={CreditApprovalScreen}
                 />
+                <Stack.Screen name="OrderCard" component={OrderCardScreen} />
             </Stack.Navigator>
         </NavigationContainer>
     );
