@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import '@walletconnect/react-native-compat';
 import { WagmiProvider } from 'wagmi';
 import { mainnet, polygon, arbitrum } from 'viem/chains';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import AppNavigator from './src/navigation/AppNavigator';
 import {
     createAppKit,
@@ -38,7 +39,22 @@ createAppKit({
     enableAnalytics: true, // Optional - defaults to your Cloud configuration
 });
 
+// Функция для очистки статуса KAST карточки при запуске
+const clearKastCardStatus = async () => {
+    try {
+        await AsyncStorage.removeItem('kastCardApproved');
+        console.log('KAST card status cleared on app start');
+    } catch (error) {
+        console.log('Error clearing KAST card status:', error);
+    }
+};
+
 export default function App() {
+    useEffect(() => {
+        // Очищаем статус KAST карточки при запуске приложения
+        clearKastCardStatus();
+    }, []);
+
     return (
         <WagmiProvider config={wagmiConfig}>
             <QueryClientProvider client={queryClient}>

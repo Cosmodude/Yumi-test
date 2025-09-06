@@ -9,6 +9,7 @@ import {
     NativeScrollEvent,
     NativeSyntheticEvent,
 } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import DetailsIcon from '../../components/images/DetailsIcon';
@@ -28,12 +29,28 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
         checkKastCardApproval();
     }, []);
 
+    // Обновляем статус карточки при возвращении на экран
+    useFocusEffect(
+        React.useCallback(() => {
+            checkKastCardApproval();
+        }, [])
+    );
+
     const checkKastCardApproval = async () => {
         try {
             const isApproved = await AsyncStorage.getItem('kastCardApproved');
+            console.log('Kast card approval status:', isApproved);
+
+            // Если статус не установлен, карточка не должна показываться
+            if (isApproved === null || isApproved === undefined) {
+                setHasKastCard(false);
+                return;
+            }
+
             setHasKastCard(isApproved === 'true');
         } catch (error) {
             console.log('Error checking KAST card approval:', error);
+            setHasKastCard(false);
         }
     };
 
@@ -113,13 +130,13 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
 
             <View className="flex-1 z-10">
                 {/* Card Display */}
-                <View className="items-center mb-6">
+                <View className="items-center">
                     <ScrollView
                         horizontal
                         showsHorizontalScrollIndicator={false}
                         onScroll={handleScroll}
                         scrollEventThrottle={16}
-                        style={{ height: 200 }}
+                        style={{ height: 275 }}
                         contentContainerStyle={{
                             paddingHorizontal: (390 - CARD_WIDTH) / 2,
                         }}
@@ -140,7 +157,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                             >
                                 <TouchableOpacity
                                     onPress={() => handleCardPress(card)}
-                                    className="w-full h-48 rounded-2xl overflow-hidden mb-6 shadow-2xl"
+                                    className="w-full h-48 rounded-2xl overflow-hidden mb-4 shadow-2xl"
                                 >
                                     <Image
                                         source={
@@ -153,9 +170,9 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                                     />
                                 </TouchableOpacity>
 
-                                {/* Card Name and Type */}
+                                {/* Card Name and Type - под каждой карточкой */}
                                 <View className="items-center">
-                                    <Text className="text-white text-xl mb-1">
+                                    <Text className="text-white text-xl">
                                         {card.cardName}
                                     </Text>
                                     <Text className="text-gray-400 text-base opacity-70">
@@ -168,7 +185,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                 </View>
 
                 {/* Action Buttons */}
-                <View className="flex-row justify-around mb-6 px-6">
+                <View className="flex-row justify-around mb-4 px-6">
                     <TouchableOpacity className="items-center">
                         <DetailsIcon />
                         <Text className="text-white text-base mt-3">
@@ -192,7 +209,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                 </View>
 
                 {/* Add to Apple Wallet */}
-                <TouchableOpacity className="border border-white rounded-xl p-3 mb-4 items-center justify-center mx-6">
+                <TouchableOpacity className="border border-white rounded-xl p-3 mb-2 items-center justify-center mx-6">
                     <Text className="text-white text-base">
                         🗂️ Add to Apple Wallet
                     </Text>
@@ -201,7 +218,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                 {/* Green Button for KAST Card */}
                 {currentCard.hasGreenButton && (
                     <TouchableOpacity
-                        className="rounded-xl p-3 mb-1 items-center justify-center mx-6"
+                        className="rounded-xl p-3 items-center justify-center mx-6"
                         style={{ backgroundColor: LIME_COLOR }}
                     >
                         <Text className="text-black text-base font-medium">
@@ -211,8 +228,8 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                 )}
 
                 {/* Additional Options */}
-                <View className="space-y-2 px-6">
-                    <TouchableOpacity className="flex-row items-center justify-between py-5">
+                <View className=" px-6">
+                    <TouchableOpacity className="flex-row items-center justify-between py-4">
                         <View className="flex-row items-center">
                             <SupportIcon />
                             <Text className="text-white text-base ml-4">
