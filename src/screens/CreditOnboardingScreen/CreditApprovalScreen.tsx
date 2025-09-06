@@ -1,10 +1,22 @@
 import React from 'react';
 import { SafeAreaView, View, Text, ScrollView } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ProgressBar, ActionButtons } from './components';
 import ZapIcon from '../../components/images/ZapIcon';
 import { LIME_COLOR } from '../../constants/colors';
 
 const CreditApprovalScreen: React.FC<any> = ({ navigation }) => {
+    const handleContinue = async () => {
+        try {
+            // Сохраняем, что карточка KAST одобрена
+            await AsyncStorage.setItem('kastCardApproved', 'true');
+            navigation.navigate('Root');
+        } catch (error) {
+            console.log('Error saving KAST card approval:', error);
+            navigation.navigate('Root');
+        }
+    };
+
     return (
         <SafeAreaView className="flex-1 bg-black">
             <View className="flex-1 px-4 pt-2">
@@ -83,7 +95,7 @@ const CreditApprovalScreen: React.FC<any> = ({ navigation }) => {
 
             <ActionButtons
                 onBack={() => navigation.goBack()}
-                onNext={() => navigation.navigate('Root')}
+                onNext={handleContinue}
                 nextText="Continue"
                 backText="Back"
                 containerPaddingBottom={52}

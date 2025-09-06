@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
     SafeAreaView,
     View,
@@ -6,7 +6,10 @@ import {
     TouchableOpacity,
     Image,
     ScrollView,
+    NativeScrollEvent,
+    NativeSyntheticEvent,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import DetailsIcon from '../../components/images/DetailsIcon';
 import FreezeIcon from '../../components/images/FreezeIcon';
@@ -14,8 +17,76 @@ import PinIcon from '../../components/images/PinIcon';
 import SupportIcon from '../../components/images/SupportIcon';
 import CancelIcon from '../../components/images/CancelIcon';
 import BlurBackground from '../../components/images/BlurBackground';
+import { LIME_COLOR } from '../../constants/colors';
+import { CARD_WIDTH, CARD_SPACING } from './constants';
 
 const CardsScreen: React.FC<any> = ({ navigation }) => {
+    const [currentCardIndex, setCurrentCardIndex] = useState(0);
+    const [hasKastCard, setHasKastCard] = useState(false);
+
+    useEffect(() => {
+        checkKastCardApproval();
+    }, []);
+
+    const checkKastCardApproval = async () => {
+        try {
+            const isApproved = await AsyncStorage.getItem('kastCardApproved');
+            setHasKastCard(isApproved === 'true');
+        } catch (error) {
+            console.log('Error checking KAST card approval:', error);
+        }
+    };
+
+    const baseCards = [
+        {
+            id: 'solana',
+            cardName: 'Solana *6459',
+            cardCategory: 'debit' as const,
+            currency: 'USD',
+            balance: 0,
+            cardNumber: '**** **** **** 6459',
+            expiryDate: '12/25',
+            cvv: '***',
+            textColor: '#FFFFFF',
+            backgroundColor: '#1a1a1a',
+            status: 'active' as const,
+            createdAt: new Date(),
+            hasGreenButton: false,
+        },
+    ];
+
+    const kastCard = {
+        id: 'kast',
+        cardName: 'K Credit *3333',
+        cardCategory: 'credit' as const,
+        currency: 'USD',
+        balance: 0,
+        cardNumber: '**** **** **** 3333',
+        expiryDate: '12/25',
+        cvv: '***',
+        textColor: '#FFFFFF',
+        backgroundColor: '#1a1a1a',
+        status: 'active' as const,
+        createdAt: new Date(),
+        creditLimit: 300,
+        hasGreenButton: true,
+    };
+
+    const cards = hasKastCard ? [...baseCards, kastCard] : baseCards;
+    const currentCard = cards[currentCardIndex];
+
+    const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+        const contentOffsetX = event.nativeEvent.contentOffset.x;
+        const cardIndex = Math.round(
+            contentOffsetX / (CARD_WIDTH + CARD_SPACING)
+        );
+        setCurrentCardIndex(cardIndex);
+    };
+
+    const handleCardPress = (card: any) => {
+        console.log('Card pressed:', card);
+    };
+
     return (
         <SafeAreaView className="flex-1 bg-black">
             {/* Blur Background */}
@@ -40,26 +111,64 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                 </TouchableOpacity>
             </View>
 
-            <View className="flex-1 px-6 z-10">
+            <View className="flex-1 z-10">
                 {/* Card Display */}
                 <View className="items-center mb-6">
-                    <View className="w-80 h-48 rounded-2xl overflow-hidden mb-6 shadow-2xl">
-                        <Image
-                            source={require('../../assets/SolanaCard.webp')}
-                            className="w-full h-full"
-                            resizeMode="cover"
-                        />
-                    </View>
-                    <Text className="text-white text-xl mb-1">
-                        Solana *6459
-                    </Text>
-                    <Text className="text-gray-400 text-base opacity-70">
-                        Virtual Card
-                    </Text>
+                    <ScrollView
+                        horizontal
+                        showsHorizontalScrollIndicator={false}
+                        onScroll={handleScroll}
+                        scrollEventThrottle={16}
+                        style={{ height: 200 }}
+                        contentContainerStyle={{
+                            paddingHorizontal: (390 - CARD_WIDTH) / 2,
+                        }}
+                        snapToInterval={CARD_WIDTH + CARD_SPACING}
+                        decelerationRate="fast"
+                        bounces={false}
+                    >
+                        {cards.map((card, index) => (
+                            <View
+                                key={card.id}
+                                style={{
+                                    width: CARD_WIDTH,
+                                    marginRight:
+                                        index === cards.length - 1
+                                            ? (390 - CARD_WIDTH) / 2
+                                            : CARD_SPACING,
+                                }}
+                            >
+                                <TouchableOpacity
+                                    onPress={() => handleCardPress(card)}
+                                    className="w-full h-48 rounded-2xl overflow-hidden mb-6 shadow-2xl"
+                                >
+                                    <Image
+                                        source={
+                                            card.id === 'solana'
+                                                ? require('../../assets/SolanaCard.webp')
+                                                : require('../../assets/KastCard.webp')
+                                        }
+                                        className="w-full h-full"
+                                        resizeMode="cover"
+                                    />
+                                </TouchableOpacity>
+
+                                {/* Card Name and Type */}
+                                <View className="items-center">
+                                    <Text className="text-white text-xl mb-1">
+                                        {card.cardName}
+                                    </Text>
+                                    <Text className="text-gray-400 text-base opacity-70">
+                                        Virtual Card
+                                    </Text>
+                                </View>
+                            </View>
+                        ))}
+                    </ScrollView>
                 </View>
 
                 {/* Action Buttons */}
-                <View className="flex-row justify-around mb-6">
+                <View className="flex-row justify-around mb-6 px-6">
                     <TouchableOpacity className="items-center">
                         <DetailsIcon />
                         <Text className="text-white text-base mt-3">
@@ -83,14 +192,26 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                 </View>
 
                 {/* Add to Apple Wallet */}
-                <TouchableOpacity className="border border-white rounded-xl p-3 mb-1 items-center justify-center">
+                <TouchableOpacity className="border border-white rounded-xl p-3 mb-4 items-center justify-center mx-6">
                     <Text className="text-white text-base">
                         🗂️ Add to Apple Wallet
                     </Text>
                 </TouchableOpacity>
 
+                {/* Green Button for KAST Card */}
+                {currentCard.hasGreenButton && (
+                    <TouchableOpacity
+                        className="rounded-xl p-3 mb-1 items-center justify-center mx-6"
+                        style={{ backgroundColor: LIME_COLOR }}
+                    >
+                        <Text className="text-black text-base font-medium">
+                            Credit Limit 300$ APY 14%
+                        </Text>
+                    </TouchableOpacity>
+                )}
+
                 {/* Additional Options */}
-                <View className="space-y-2">
+                <View className="space-y-2 px-6">
                     <TouchableOpacity className="flex-row items-center justify-between py-5">
                         <View className="flex-row items-center">
                             <SupportIcon />
