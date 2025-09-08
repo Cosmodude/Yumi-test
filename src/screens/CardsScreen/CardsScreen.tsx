@@ -39,7 +39,6 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
     const checkKastCardApproval = async () => {
         try {
             const isApproved = await AsyncStorage.getItem('kastCardApproved');
-            console.log('Kast card approval status:', isApproved);
 
             // Если статус не установлен, карточка не должна показываться
             if (isApproved === null || isApproved === undefined) {
@@ -49,7 +48,6 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
 
             setHasKastCard(isApproved === 'true');
         } catch (error) {
-            console.log('Error checking KAST card approval:', error);
             setHasKastCard(false);
         }
     };
@@ -100,9 +98,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
         setCurrentCardIndex(cardIndex);
     };
 
-    const handleCardPress = (card: any) => {
-        console.log('Card pressed:', card);
-    };
+    const handleCardPress = (card: any) => {};
 
     return (
         <SafeAreaView className="flex-1 bg-black">

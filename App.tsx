@@ -43,10 +43,7 @@ createAppKit({
 const clearKastCardStatus = async () => {
     try {
         await AsyncStorage.removeItem('kastCardApproved');
-        console.log('KAST card status cleared on app start');
-    } catch (error) {
-        console.log('Error clearing KAST card status:', error);
-    }
+    } catch (error) {}
 };
 
 export default function App() {

@@ -12,7 +12,6 @@ const CreditApprovalScreen: React.FC<any> = ({ navigation }) => {
             await AsyncStorage.setItem('kastCardApproved', 'true');
             navigation.navigate('Root');
         } catch (error) {
-            console.log('Error saving KAST card approval:', error);
             navigation.navigate('Root');
         }
     };

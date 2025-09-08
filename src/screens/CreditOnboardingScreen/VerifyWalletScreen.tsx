@@ -16,7 +16,7 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
     const { walletInfo } = useWalletInfo();
 
     const handleBankConnect = () => {
-        console.log('Connect bank account'); // TODO: integrate Plaid here
+        // TODO: integrate Plaid here
     };
 
     const handleWalletConnect = () => {
