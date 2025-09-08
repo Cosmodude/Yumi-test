@@ -6,7 +6,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { RootStackParamList } from '../types';
 
 // Screens
-import VaultScreen from '../screens/VaultScreen/VaultScreen';
 import CardsScreen from '../screens/CardsScreen/CardsScreen';
 import TransactionsScreen from '../screens/TransactionsScreen/TransactionsScreen';
 import CreateCardScreen from '../screens/CreateCardScreen/CreateCardScreen';
@@ -45,20 +44,6 @@ const MainTabs = () => {
                 },
             }}
         >
-            <Tab.Screen
-                name="Vault"
-                component={VaultScreen}
-                options={{
-                    tabBarLabel: 'Vault',
-                    tabBarIcon: ({ color, size }) => (
-                        <Ionicons
-                            name="briefcase-outline"
-                            color={color}
-                            size={size}
-                        />
-                    ),
-                }}
-            />
             <Tab.Screen
                 name="Cards"
                 component={CardsScreen}

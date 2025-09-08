@@ -66,7 +66,6 @@ export interface NavigationProps {
 
 export type RootStackParamList = {
     Root: undefined;
-    Vault: undefined;
     Cards: undefined;
     Transactions: undefined;
     CreateCard: undefined;

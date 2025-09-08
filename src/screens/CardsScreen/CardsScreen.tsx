@@ -112,14 +112,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
             </View>
 
             {/* Header */}
-            <View className="flex-row justify-between items-center px-6 py-6 z-10">
-                <TouchableOpacity onPress={() => navigation.goBack()}>
-                    <View className="flex-row items-center gap-2">
-                        <Ionicons name="arrow-back" size={24} color="white" />
-                        <Text className="text-white text-xl">Cards</Text>
-                    </View>
-                </TouchableOpacity>
-
+            <View className="flex-row justify-end items-center px-6 py-6 z-10">
                 <TouchableOpacity
                     className="bg-white rounded-full px-4 py-2.5"
                     onPress={() => navigation.navigate('OrderCard')}
