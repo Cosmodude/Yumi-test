@@ -42,14 +42,14 @@ const OrderCardScreen: React.FC<any> = ({ navigation }) => {
 
                 {/* Card Info */}
                 <View className="mb-8">
-                    <Text className="text-white text-xl mb-2">K Card</Text>
+                    <Text className="text-white text-xl mb-2">Credit card</Text>
                     <Text className="text-white opacity-40">
                         Standard plastic card to get you started
                     </Text>
                 </View>
 
                 {/* Features */}
-                <View className="space-y-6 mb-14">
+                <View className="space-y-6 mb-12">
                     {/* Rewards Points */}
                     <View className="flex-row items-center">
                         <View className="mr-4">
@@ -98,7 +98,7 @@ const OrderCardScreen: React.FC<any> = ({ navigation }) => {
 
                 {/* Footer Icons */}
                 <View className="flex-row justify-center mb-4">
-                    <FooterIcons width={200} height={48} />
+                    <FooterIcons width={200} height={55} />
                 </View>
 
                 {/* Get Card Button */}
