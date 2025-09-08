@@ -1,0 +1,15 @@
+export const VIRTUAL_CREDIT_LABEL = 'Virtual Credit Card';
+export const VIRTUAL_DEBIT_LABEL = 'Virtual Debit Card';
+export const CREDIT_LIMIT_LABEL = 'Credit Limit';
+export const BALANCE_LABEL = 'Balance';
+export const TYPE_LABEL = 'Type';
+export const STATUS_LABEL = 'Status';
+export const STATUS_FROZEN = 'Frozen';
+export const STATUS_ACTIVE = 'Active';
+export const CARD_MIN_HEIGHT = 200;
+export const TYPE_CREDIT = 'Credit';
+export const TYPE_DEBIT = 'Debit';
+export const CURRENCY_LOCALE = 'en-US';
+export const MASK_PREFIX = '•••• •••• •••• ';
+export const CATEGORY_CREDIT_KEY = 'credit';
+export const STATUS_FROZEN_KEY = 'frozen';
