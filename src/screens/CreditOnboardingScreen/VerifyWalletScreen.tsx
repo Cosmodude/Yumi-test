@@ -19,6 +19,8 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
     };
 
     const walletConnected = !!walletInfo;
+    const bankConnected = false;
+    const hasAnyConnection = walletConnected || bankConnected;
 
     return (
         <SafeAreaView className="flex-1 bg-black">
@@ -37,7 +39,9 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                 {/* Title */}
                 <View className="items-center px-4 mb-4">
                     <Text className="text-white font-semibold text-2xl text-center mb-2">
-                        Connect Your Data Sources
+                        {hasAnyConnection
+                            ? 'Connect Your Data Sources'
+                            : 'Let us verify you!'}
                     </Text>
                     <Text className="text-gray-500 text-sm text-center px-5">
                         Link your accounts to build a comprehensive credit
@@ -53,6 +57,8 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                         subtitle={'Connect via Plaid'}
                         customIcon={<BankIcon />}
                         onConnect={handleBankConnect}
+                        buttonWidth={110}
+                        buttonTextColor={'#000000'}
                     />
                     <ConnectionCard
                         title="Crypto Wallet"
@@ -64,8 +70,12 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                         customIcon={<WalletIcon />}
                         onConnect={handleWalletConnect}
                         isWallet={true}
-                        connectText={walletConnected ? 'Disconnect' : 'Connect'}
-                        buttonColor={walletConnected ? '#EF4444' : undefined}
+                        connectText={walletConnected ? 'Connected' : 'Connect'}
+                        buttonColor={walletConnected ? '#282828' : undefined}
+                        buttonWidth={110}
+                        buttonTextColor={
+                            walletConnected ? '#FFFFFF' : '#000000'
+                        }
                     />
                 </View>
             </View>
