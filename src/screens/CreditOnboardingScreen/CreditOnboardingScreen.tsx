@@ -22,9 +22,6 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
                     <Text className="text-white font-semibold text-2xl text-center mb-2">
                         Get credit card in 2 minutes — no paperwork
                     </Text>
-                    <Text className="text-white text-sm text-center">
-                        Quick zkKYC verification - no scan uploads required
-                    </Text>
                 </View>
 
                 {/* Benefits */}
@@ -37,8 +34,8 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
 
             <ActionButtons
                 onBack={() => navigation.goBack()}
-                onNext={() => navigation.navigate('CreditVerifyIdentity')}
-                nextText="Issue Credit Card"
+                onNext={() => navigation.navigate('CreditVerifyWallet')}
+                nextText="Verification"
                 footerText="Powered by Yumi"
             />
         </SafeAreaView>

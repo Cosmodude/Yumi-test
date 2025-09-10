@@ -2,12 +2,7 @@ import React from 'react';
 import { SafeAreaView, View, Text, ScrollView } from 'react-native';
 import { useAppKit, useWalletInfo } from '@reown/appkit-wagmi-react-native';
 // import { useAppKitAccount } from '@reown/appkit/react';
-import {
-    ProgressBar,
-    ConnectionCard,
-    InsightsSection,
-    ActionButtons,
-} from './components';
+import { ProgressBar, ConnectionCard, ActionButtons } from './components';
 import BankIcon from '../../components/images/BankIcon';
 import WalletIcon from '../../components/images/WalletIcon';
 
@@ -72,9 +67,6 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                         connectText={walletConnected ? 'Disconnect' : 'Connect'}
                         buttonColor={walletConnected ? '#EF4444' : undefined}
                     />
-
-                    {/* Insights Section */}
-                    <InsightsSection />
                 </View>
             </View>
 
