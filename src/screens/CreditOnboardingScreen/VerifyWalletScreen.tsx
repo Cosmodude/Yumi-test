@@ -14,6 +14,7 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
 
     const [linkToken, setLinkToken] = useState<string | null>(null);
     const [showPlaid, setShowPlaid] = useState<boolean>(false);
+    const [bankConnected, setBankConnected] = useState<boolean>(false);
 
     const EXTRA = (Constants.expoConfig?.extra || {}) as {
         PLAID_CREATE_LINK_URL?: string;
@@ -52,7 +53,6 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
     };
 
     const walletConnected = !!walletInfo;
-    const bankConnected = false;
     const hasAnyConnection = walletConnected || bankConnected;
 
     return (
@@ -87,11 +87,15 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                 <View>
                     <ConnectionCard
                         title="Bank Account"
-                        subtitle={'Connect via Plaid'}
+                        subtitle={
+                            bankConnected ? 'Connected' : 'Connect via Plaid'
+                        }
                         customIcon={<BankIcon />}
                         onConnect={handleBankConnect}
+                        connectText={bankConnected ? 'Connected' : 'Connect'}
+                        buttonColor={bankConnected ? '#282828' : undefined}
                         buttonWidth={110}
-                        buttonTextColor={'#000000'}
+                        buttonTextColor={bankConnected ? '#FFFFFF' : '#000000'}
                     />
                     <ConnectionCard
                         title="Crypto Wallet"
@@ -147,6 +151,7 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                         } catch (e) {
                             console.error('set_access_token error', e);
                         } finally {
+                            setBankConnected(true);
                             setShowPlaid(false);
                             setLinkToken(null);
                         }
