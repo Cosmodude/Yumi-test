@@ -1,17 +1,50 @@
-import React from 'react';
-import { SafeAreaView, View, Text, ScrollView } from 'react-native';
+import React, { useState } from 'react';
+import { SafeAreaView, View, Text } from 'react-native';
+import Constants from 'expo-constants';
 import { useAppKit, useWalletInfo } from '@reown/appkit-wagmi-react-native';
 // import { useAppKitAccount } from '@reown/appkit/react';
 import { ProgressBar, ConnectionCard, ActionButtons } from './components';
 import BankIcon from '../../components/images/BankIcon';
 import WalletIcon from '../../components/images/WalletIcon';
+import PlaidLink from '../../components/PlaidLink';
 
 const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
     const { open } = useAppKit();
     const { walletInfo } = useWalletInfo();
 
-    const handleBankConnect = () => {
-        // TODO: integrate Plaid here
+    const [linkToken, setLinkToken] = useState<string | null>(null);
+    const [showPlaid, setShowPlaid] = useState<boolean>(false);
+
+    const EXTRA = (Constants.expoConfig?.extra || {}) as {
+        PLAID_CREATE_LINK_URL?: string;
+        PLAID_SET_ACCESS_URL?: string;
+        PLAID_API_KEY?: string;
+    };
+
+    const createLinkToken = async (): Promise<string | null> => {
+        try {
+            const res = await fetch(EXTRA.PLAID_CREATE_LINK_URL as string, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': EXTRA.PLAID_API_KEY as string,
+                },
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            return data.link_token as string;
+        } catch (e) {
+            console.error('createLinkToken error', e);
+            return null;
+        }
+    };
+
+    const handleBankConnect = async () => {
+        const token = await createLinkToken();
+        if (token) {
+            setLinkToken(token);
+            setShowPlaid(true);
+        }
     };
 
     const handleWalletConnect = () => {
@@ -90,6 +123,40 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                 nextDisabled={!walletConnected}
                 nextVariant="ghost"
             />
+
+            {showPlaid && linkToken && (
+                <PlaidLink
+                    linkToken={linkToken}
+                    autoOpen={true}
+                    onSuccess={async ({ publicToken }) => {
+                        try {
+                            // обменять public_token на access_token
+                            const res = await fetch(
+                                EXTRA.PLAID_SET_ACCESS_URL as string,
+                                {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                        'x-api-key':
+                                            EXTRA.PLAID_API_KEY as string,
+                                    },
+                                    body: JSON.stringify({ publicToken }),
+                                }
+                            );
+                            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        } catch (e) {
+                            console.error('set_access_token error', e);
+                        } finally {
+                            setShowPlaid(false);
+                            setLinkToken(null);
+                        }
+                    }}
+                    onExit={() => {
+                        setShowPlaid(false);
+                        setLinkToken(null);
+                    }}
+                />
+            )}
         </SafeAreaView>
     );
 };

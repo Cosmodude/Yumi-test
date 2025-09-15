@@ -18,6 +18,26 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 
+# iOS build artifacts
+ios/Pods/
+ios/build/
+ios/DerivedData/
+ios/*.xcworkspace/xcuserdata/
+ios/**/*.xcuserstate
+ios/**/*.xcuserdatad
+ios/**/xcshareddata/IDEWorkspaceChecks.plist
+ios/**/xcshareddata/WorkspaceSettings.xcsettings
+
+# Xcode user settings
+*.xcuserdatad
+*.xccheckout
+*.moved-aside
+
+# CocoaPods
+*.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings
+!ios/Podfile
+!ios/Podfile.lock
+
 # Metro
 .metro-health-check*
 
