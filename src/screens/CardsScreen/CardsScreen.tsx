@@ -72,7 +72,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
 
     const kastCard = {
         id: 'kast',
-        cardName: 'K Credit *3333',
+        cardName: 'Credit *3333',
         cardCategory: 'credit' as const,
         currency: 'USD',
         balance: 250, // Добавляем баланс $250
