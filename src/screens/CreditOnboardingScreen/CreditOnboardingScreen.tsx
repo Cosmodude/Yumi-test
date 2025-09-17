@@ -26,7 +26,7 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
 
                 {/* Benefits */}
                 <View className="mt-4">
-                    <BenefitItem text="Zero interest" />
+                    <BenefitItem text="Low interest" />
                     <BenefitItem text="Flexible repayment" />
                     <BenefitItem text="Collateral free" />
                 </View>

@@ -124,7 +124,7 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                 backText="Back"
                 footerText=""
                 containerPaddingBottom={64}
-                nextDisabled={!walletConnected}
+                nextDisabled={!hasAnyConnection}
                 nextVariant="ghost"
             />
 
