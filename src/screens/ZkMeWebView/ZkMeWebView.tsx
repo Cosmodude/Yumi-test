@@ -32,47 +32,51 @@ const ZkMeWebView: React.FC<Props> = ({ navigation }) => {
         (async () => {
             try {
                 // eslint-disable-next-line no-console
-                console.log('Fetching widget JS from unpkg...');
+                console.log('Fetching widget JS from jsDelivr...');
                 const resJs = await fetch(
-                    'https://unpkg.com/@zkmelabs/widget@latest/dist/index.umd.js'
+                    'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/dist/index.umd.js'
                 );
-                if (!resJs.ok) {
-                    throw new Error(
+                if (resJs.ok) {
+                    const textJs = await resJs.text();
+                    // eslint-disable-next-line no-console
+                    console.log('Widget JS fetched, length:', textJs.length);
+                    setWidgetJs(textJs);
+                } else {
+                    // eslint-disable-next-line no-console
+                    console.warn(
+                        'Optional: widget JS prefetch not available',
                         `HTTP ${resJs.status}: ${resJs.statusText}`
                     );
                 }
-                const textJs = await resJs.text();
-                // eslint-disable-next-line no-console
-                console.log('Widget JS fetched, length:', textJs.length);
-                // eslint-disable-next-line no-console
-                console.log('Widget JS starts with:', textJs.substring(0, 200));
-                setWidgetJs(textJs);
             } catch (e: any) {
                 // eslint-disable-next-line no-console
-                console.error(
-                    'Failed to fetch widget JS',
+                console.warn(
+                    'Optional: widget JS prefetch failed',
                     String(e?.message || e)
                 );
             }
             try {
                 // eslint-disable-next-line no-console
-                console.log('Fetching widget CSS from unpkg...');
+                console.log('Fetching widget CSS from jsDelivr...');
                 const resCss = await fetch(
-                    'https://unpkg.com/@zkmelabs/widget@latest/dist/style.css'
+                    'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/dist/style.css'
                 );
-                if (!resCss.ok) {
-                    throw new Error(
+                if (resCss.ok) {
+                    const textCss = await resCss.text();
+                    // eslint-disable-next-line no-console
+                    console.log('Widget CSS fetched, length:', textCss.length);
+                    setWidgetCss(textCss);
+                } else {
+                    // eslint-disable-next-line no-console
+                    console.warn(
+                        'Optional: widget CSS prefetch not available',
                         `HTTP ${resCss.status}: ${resCss.statusText}`
                     );
                 }
-                const textCss = await resCss.text();
-                // eslint-disable-next-line no-console
-                console.log('Widget CSS fetched, length:', textCss.length);
-                setWidgetCss(textCss);
             } catch (e: any) {
                 // eslint-disable-next-line no-console
-                console.error(
-                    'Failed to fetch widget CSS',
+                console.warn(
+                    'Optional: widget CSS prefetch failed',
                     String(e?.message || e)
                 );
             }
@@ -113,8 +117,29 @@ const ZkMeWebView: React.FC<Props> = ({ navigation }) => {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <style>html,body,#app{height:100%;margin:0;background:#000;color:#fff}</style>
+    <style>html,body,#app{height:100%;margin:0;background:#fff;color:#fff}</style>
     <style>${widgetCss || ''}</style>
+    <style>
+      html, body { padding: 0; }
+      #app { padding: 0; }
+      
+      /* Utility class we will add to full-screen overlays to inset them */
+      .zkme-inset-overlay {
+        position: fixed !important;
+        top: calc(env(safe-area-inset-top, 0px) + 34px) !important;
+        left: calc(env(safe-area-inset-left, 0px) + 16px) !important;
+        right: calc(env(safe-area-inset-right, 0px) + 16px) !important;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 24px) !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+        width: auto !important; /* allow right inset to win over width:100vw */
+        height: auto !important;
+        max-width: none !important;
+        max-height: none !important;
+        transform: none !important; /* cancel translate(-50%, -50%) centering */
+      }
+    </style>
     <script>
       // Minimal polyfill BEFORE loading widget
       (function(){
@@ -184,6 +209,13 @@ import zkmelabswidget from 'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/
           widget.on('kycFinished', (results) => {
             window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'kycFinished', payload: results }));
           });
+          if (typeof widget.on === 'function') {
+            try {
+              widget.on('close', () => {
+                window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'widgetClosed' }));
+              });
+            } catch(_) {}
+          }
           widget.launch();
           const el = document.getElementById('app'); if (el) el.innerHTML = '';
           console.log('Widget launched');
@@ -214,6 +246,82 @@ import zkmelabswidget from 'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/
           setStatus('Failed to setup ESM import');
         }
       })();
+
+      // Try to keep widget content inset from edges for easier interaction
+      (function(){
+        try {
+          var isFullScreenFixed = function(el){
+            try {
+              var cs = getComputedStyle(el);
+              if (cs.position !== 'fixed') return false;
+              var top = cs.top || 'auto';
+              var left = cs.left || 'auto';
+              var right = cs.right || 'auto';
+              var bottom = cs.bottom || 'auto';
+              var coversEdges = (top === '0px' || top === '0') && (left === '0px' || left === '0') && (right === '0px' || right === '0') && (bottom === '0px' || bottom === '0');
+              var vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+              var vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+              var rect = el.getBoundingClientRect();
+              var coversViewport = rect.width >= vw - 2 && rect.height >= vh - 2;
+              return coversEdges || coversViewport;
+            } catch(_) { return false; }
+          };
+          var scan = function(){
+            try {
+              var nodes = document.querySelectorAll('*');
+              for (var i=0;i<nodes.length;i++){
+                var el = nodes[i];
+                if (isFullScreenFixed(el)) {
+                  if (!el.classList.contains('zkme-inset-overlay')) {
+                    el.classList.add('zkme-inset-overlay');
+                  }
+                  try {
+                    el.style.left = 'calc(env(safe-area-inset-left, 0px) + 16px)';
+                    el.style.right = 'calc(env(safe-area-inset-right, 0px) + 16px)';
+                    el.style.top = 'calc(env(safe-area-inset-top, 0px) + 24px)';
+                    el.style.bottom = 'calc(env(safe-area-inset-bottom, 0px) + 24px)';
+                    el.style.width = 'auto';
+                    el.style.height = 'auto';
+                    el.style.maxWidth = 'none';
+                    el.style.maxHeight = 'none';
+                    el.style.transform = 'none';
+                  } catch(_e2) {}
+                }
+              }
+            } catch(_) {}
+          };
+          setInterval(scan, 500);
+          document.addEventListener('DOMContentLoaded', scan);
+        } catch(_) {}
+      })();
+
+      // Fallback: attempt to trap clicks on a likely close button and notify native
+      (function(){
+        try {
+          var selectors = [
+            'button[aria-label="Close"]',
+            'button[aria-label="close"]',
+            '.close', '.zkme-close', '.zkme-widget-close', '.zkmewidget-close',
+            '[data-testid*="close" i]'
+          ];
+          var attach = function(){
+            try {
+              var btn = null;
+              for (var i=0;i<selectors.length;i++){
+                var el = document.querySelector(selectors[i]);
+                if (el) { btn = el; break; }
+              }
+              if (btn && !btn.__zkmeCloseHooked) {
+                btn.__zkmeCloseHooked = true;
+                btn.addEventListener('click', function(){
+                  try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'widgetClosed' })); } catch(_e) {}
+                }, { capture: true });
+              }
+            } catch(_e) {}
+          };
+          setInterval(attach, 500);
+        } catch(_e) {}
+      })();
     </script>
   </body>
 </html>`;
@@ -234,6 +342,10 @@ import zkmelabswidget from 'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/
             }
             if (type === 'kycFinished') {
                 navigation.goBack();
+            }
+            if (type === 'widgetClosed') {
+                navigation.goBack();
+                return;
             }
         } catch {}
     };
