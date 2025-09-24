@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SafeAreaView, View, Text } from 'react-native';
 import Constants from 'expo-constants';
 import { useAppKit, useWalletInfo } from '@reown/appkit-wagmi-react-native';
@@ -7,6 +7,8 @@ import { ProgressBar, ConnectionCard, ActionButtons } from './components';
 import BankIcon from '../../components/images/BankIcon';
 import WalletIcon from '../../components/images/WalletIcon';
 import PlaidLink from '../../components/PlaidLink';
+import Identity from '../../components/images/Identity';
+import { zkMeService } from '../../services/zkMeService';
 
 const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
     const { open } = useAppKit();
@@ -15,6 +17,27 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
     const [linkToken, setLinkToken] = useState<string | null>(null);
     const [showPlaid, setShowPlaid] = useState<boolean>(false);
     const [bankConnected, setBankConnected] = useState<boolean>(false);
+    const [zkConnected, setZkConnected] = useState<boolean>(false);
+
+    useEffect(() => {
+        // If wallet is connected, pass address to zkMe so it can attribute KYC
+        const address = walletInfo?.address ?? walletInfo?.caipAddress ?? '';
+        if (address) {
+            try {
+                zkMeService.setUserAddress(address);
+            } catch {}
+        }
+
+        // Subscribe to KYC finished
+        zkMeService.onKycFinished(({ isGrant, associatedAccount }) => {
+            setZkConnected(Boolean(isGrant));
+            if (associatedAccount) {
+                try {
+                    zkMeService.setUserAddress(associatedAccount);
+                } catch {}
+            }
+        });
+    }, [walletInfo]);
 
     const EXTRA = (Constants.expoConfig?.extra || {}) as {
         PLAID_CREATE_LINK_URL?: string;
@@ -52,8 +75,17 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
         open();
     };
 
+    const handleZkMeConnect = () => {
+        try {
+            // Prefer native navigation to WebView screen for RN
+            navigation.navigate('ZkMe');
+        } catch (e) {
+            console.error('zkMe open error', e);
+        }
+    };
+
     const walletConnected = !!walletInfo;
-    const hasAnyConnection = walletConnected || bankConnected;
+    const hasAnyConnection = walletConnected || bankConnected || zkConnected;
 
     return (
         <SafeAreaView className="flex-1 bg-black">
@@ -113,6 +145,18 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                         buttonTextColor={
                             walletConnected ? '#FFFFFF' : '#000000'
                         }
+                    />
+                    <ConnectionCard
+                        title="ZkMe Verification"
+                        subtitle={
+                            zkConnected ? 'Connected' : 'Verify with zkKYC'
+                        }
+                        customIcon={<Identity />}
+                        onConnect={handleZkMeConnect}
+                        connectText={zkConnected ? 'Connected' : 'Connect'}
+                        buttonColor={zkConnected ? '#282828' : undefined}
+                        buttonWidth={110}
+                        buttonTextColor={zkConnected ? '#FFFFFF' : '#000000'}
                     />
                 </View>
             </View>

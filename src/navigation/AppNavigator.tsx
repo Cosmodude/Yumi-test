@@ -16,6 +16,7 @@ import VerifyWalletScreen from '../screens/CreditOnboardingScreen/VerifyWalletSc
 import VerifyIdentityScreen from '../screens/CreditOnboardingScreen/VerifyIdentityScreen';
 import CreditApprovalScreen from '../screens/CreditOnboardingScreen/CreditApprovalScreen';
 import OrderCardScreen from '../screens/OrderCardScreen/OrderCardScreen';
+import ZkMeWebView from '../screens/ZkMeWebView/ZkMeWebView';
 
 import VerificationScreen from '../screens/VerificationScreen/VerificationScreen';
 
@@ -123,6 +124,10 @@ const AppNavigator = () => {
                     component={CreditApprovalScreen}
                 />
                 <Stack.Screen name="OrderCard" component={OrderCardScreen} />
+                <Stack.Screen
+                    name={'ZkMe' as keyof RootStackParamList}
+                    component={ZkMeWebView}
+                />
             </Stack.Navigator>
         </NavigationContainer>
     );
