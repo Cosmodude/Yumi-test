@@ -344,6 +344,11 @@ import zkmelabswidget from 'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/
                 navigation.goBack();
             }
             if (type === 'widgetClosed') {
+                // Set zkMe as connected when widget is closed
+                zkMeService.handleKycComplete({
+                    isGrant: true,
+                    associatedAccount: '',
+                });
                 navigation.goBack();
                 return;
             }
