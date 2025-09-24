@@ -7,7 +7,7 @@ import { ProgressBar, ConnectionCard, ActionButtons } from './components';
 import BankIcon from '../../components/images/BankIcon';
 import WalletIcon from '../../components/images/WalletIcon';
 import PlaidLink from '../../components/PlaidLink';
-import Identity from '../../components/images/Identity';
+import { Image } from 'react-native';
 import { zkMeService } from '../../services/zkMeService';
 
 const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
@@ -21,7 +21,9 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
 
     useEffect(() => {
         // If wallet is connected, pass address to zkMe so it can attribute KYC
-        const address = walletInfo?.address ?? walletInfo?.caipAddress ?? '';
+        const address = (walletInfo?.address ??
+            walletInfo?.caipAddress ??
+            '') as string;
         if (address) {
             try {
                 zkMeService.setUserAddress(address);
@@ -147,11 +149,16 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                         }
                     />
                     <ConnectionCard
-                        title="ZkMe Verification"
+                        title="Verify Identity"
                         subtitle={
-                            zkConnected ? 'Connected' : 'Verify with zkKYC'
+                            zkConnected ? 'Connected' : 'Connect via zkMe'
                         }
-                        customIcon={<Identity />}
+                        customIcon={
+                            <Image
+                                source={require('../../../assets/identity.webp')}
+                                style={{ width: 46, height: 46 }}
+                            />
+                        }
                         onConnect={handleZkMeConnect}
                         connectText={zkConnected ? 'Connected' : 'Connect'}
                         buttonColor={zkConnected ? '#282828' : undefined}
