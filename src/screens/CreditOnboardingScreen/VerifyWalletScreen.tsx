@@ -87,6 +87,7 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
     };
 
     const walletConnected = !!walletInfo;
+    const canSkip = walletConnected && (bankConnected || zkConnected);
     const hasAnyConnection = walletConnected || bankConnected || zkConnected;
 
     return (
@@ -175,7 +176,7 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                 backText="Back"
                 footerText=""
                 containerPaddingBottom={64}
-                nextDisabled={!hasAnyConnection}
+                nextDisabled={!canSkip}
                 nextVariant="ghost"
             />
 
