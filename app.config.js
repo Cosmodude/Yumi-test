@@ -16,7 +16,7 @@ export default {
         },
         ios: {
             supportsTablet: true,
-            bundleIdentifier: 'com.anonymous.MobileCryptoCardProd',
+            bundleIdentifier: 'com.yumi.demo',
         },
         android: {
             adaptiveIcon: {
@@ -24,7 +24,7 @@ export default {
                 backgroundColor: '#ffffff',
             },
             edgeToEdgeEnabled: true,
-            package: 'com.anonymous.MobileCryptoCardProd',
+            package: 'com.yumi.demo',
         },
         web: { favicon: './assets/favicon.png' },
         plugins: [
@@ -35,6 +35,10 @@ export default {
                 process.env.EXPO_PUBLIC_PLAID_CREATE_LINK_URL,
             PLAID_SET_ACCESS_URL: process.env.EXPO_PUBLIC_PLAID_SET_ACCESS_URL,
             PLAID_API_KEY: process.env.EXPO_PUBLIC_PLAID_API_KEY,
+            eas: {
+                projectId: '8af15c02-e3db-45fd-ab03-030f52c612ff',
+            },
         },
+        owner: 'arseni20032',
     },
 };
