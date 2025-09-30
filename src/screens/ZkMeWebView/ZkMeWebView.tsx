@@ -116,12 +116,15 @@ const ZkMeWebView: React.FC<Props> = ({ navigation }) => {
 <html>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <style>html,body,#app{height:100%;margin:0;background:#fff;color:#fff}</style>
     <style>${widgetCss || ''}</style>
     <style>
       html, body { padding: 0; }
       #app { padding: 0; }
+      /* Отключаем iOS zoom на фокусе инпутов
+      input, textarea, select { font-size: 16px !important; }
+      html { -webkit-text-size-adjust: 100%; }
       
       /* Utility class we will add to full-screen overlays to inset them */
       .zkme-inset-overlay {
