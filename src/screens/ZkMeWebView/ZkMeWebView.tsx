@@ -361,7 +361,7 @@ import zkmelabswidget from 'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/
     return (
         <WebView
             originWhitelist={['*']}
-            source={{ html }}
+            source={{ html, baseUrl: zkMeConfig.widgetBaseUrl }}
             onMessage={onMessage}
             javaScriptEnabled
             injectedJavaScriptBeforeContentLoaded={injectedBefore}

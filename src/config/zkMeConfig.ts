@@ -16,6 +16,8 @@ export const zkMeConfig = {
     apiKey: 'afdc2fe0.62f360d4687804e73996b53fb09187e9',
     // Backend API URL for token generation
     apiBaseUrl: 'https://plaid-production.up.railway.app/zkme/access-token',
+
+    widgetBaseUrl: 'https://checkout-demo-rouge.vercel.app/',
 };
 
 // Environment validation
