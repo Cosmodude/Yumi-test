@@ -3,12 +3,14 @@ import { WebView, WebViewMessageEvent } from 'react-native-webview';
 import { API_ENDPOINTS } from '../../config/api';
 import { fetchZkMeAccessToken, zkMeService } from '../../services/zkMeService';
 import { zkMeConfig } from '../../config/zkMeConfig';
+import { useWalletInfo } from '@reown/appkit-wagmi-react-native';
 
 type Props = {
     navigation: any;
 };
 
 const ZkMeWebView: React.FC<Props> = ({ navigation }) => {
+    const { walletInfo } = useWalletInfo();
     const [accessToken, setAccessToken] = useState<string | null>(null);
     const [tokenError, setTokenError] = useState<string | null>(null);
     const [widgetJs, setWidgetJs] = useState<string | null>(null);
@@ -108,9 +110,16 @@ const ZkMeWebView: React.FC<Props> = ({ navigation }) => {
         const chainId = zkMeConfig.chainId;
         const dappName = zkMeConfig.dappName;
         const tokenUrl = API_ENDPOINTS.ZK_ME_ACCESS_TOKEN;
-        const userAddress = (
-            zkMeService.getUserAddress?.() || ''
-        ).toLowerCase();
+        const fromHook = (
+            walletInfo?.address ||
+            walletInfo?.caipAddress ||
+            ''
+        ).toString();
+        const normalizedFromHook = fromHook.includes(':')
+            ? fromHook.split(':').pop() || ''
+            : fromHook;
+        const fallback = zkMeService.getUserAddress?.() || '';
+        const userAddress = (normalizedFromHook || fallback).toLowerCase();
 
         return `<!doctype html>
 <html>
@@ -182,18 +191,54 @@ import zkmelabswidget from 'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/
         console.error('No access token inlined', TOKEN_ERROR||'');
         var el = document.getElementById('app'); if (el) el.innerText = 'Failed to get token: '+(TOKEN_ERROR||'');
       }
-      try { if (USER_ADDRESS) { window.userConnectedAddress = USER_ADDRESS; } } catch(_) {}
+      try {
+        if (USER_ADDRESS) {
+          window.userConnectedAddress = USER_ADDRESS;
+        }
+      } catch(_) {}
       const getAccessToken = async () => ACCESS_TOKEN;
+      try {
+        window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ type:'dbg', payload: { label:'USER_ADDRESS', value: USER_ADDRESS } }));
+      } catch(_) {}
+
+      // Minimal EIP-1193 shim so widget can optionally call eth_accounts
+      try {
+        if (!window.ethereum) {
+          window.ethereum = {
+            request: async ({ method }) => {
+              if (method === 'eth_accounts') {
+                const a = (window.userConnectedAddress||'').toString();
+                const clean = (a.includes(':') ? a.split(':').pop() : a)||'';
+                const hex = clean.trim();
+                const ok = /^0x[0-9a-fA-F]{40}$/.test(hex);
+                return ok ? [hex] : [];
+              }
+              return [];
+            }
+          };
+        }
+      } catch(_) {}
 
       const provider = {
         getAccessToken,
         getUserAccounts: async () => {
-          const addr = (window.userConnectedAddress||'').toString().toLowerCase();
-          if (addr) return [addr];
-          console.error('No connected wallet address available for getUserAccounts');
-          return [];
+          try {
+            const raw = (window.userConnectedAddress||'').toString();
+            const clean = raw.includes(':') ? (raw.split(':').pop()||'') : raw;
+            const addr = clean.trim().toLowerCase();
+            const isHex = /^0x[0-9a-f]{40}$/.test(addr);
+            try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ type:'dbg', payload: { label:'getUserAccounts', raw, addr, isHex } })); } catch(_) {}
+            if (isHex) return [addr];
+            console.warn('getUserAccounts: invalid or empty address', raw);
+            return [];
+          } catch(e) {
+            console.error('getUserAccounts error', String(e));
+            try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ type:'dbg', payload: { label:'getUserAccountsError', error: String(e) } })); } catch(_) {}
+            return [];
+          }
         }
       };
+      try { window.provider = provider; } catch(_) {}
 
       function setStatus(text){ try{ var el=document.getElementById('app'); if(el){ el.innerText=String(text); } }catch(e){} }
 
@@ -209,6 +254,7 @@ import zkmelabswidget from 'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/
             provider,
             { lv: 'zkKYC', programNo: '${programNo}', theme: 'auto', locale: 'en' }
           );
+          try { window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ type:'dbg', payload: { label:'widgetCreated' } })); } catch(_) {}
           widget.on('kycFinished', (results) => {
             window.ReactNativeWebView && window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'kycFinished', payload: results }));
           });
@@ -328,7 +374,14 @@ import zkmelabswidget from 'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/
     </script>
   </body>
 </html>`;
-    }, [accessToken, tokenError, widgetJs, widgetCss]);
+    }, [
+        accessToken,
+        tokenError,
+        widgetJs,
+        widgetCss,
+        walletInfo?.address,
+        walletInfo?.caipAddress,
+    ]);
 
     const onMessage = (e: WebViewMessageEvent) => {
         try {
