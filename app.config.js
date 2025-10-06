@@ -16,7 +16,7 @@ export default {
         },
         ios: {
             supportsTablet: true,
-            bundleIdentifier: 'com.yumi.demo',
+            bundleIdentifier: 'com.yumi.demo1',
         },
         android: {
             adaptiveIcon: {
@@ -24,7 +24,7 @@ export default {
                 backgroundColor: '#ffffff',
             },
             edgeToEdgeEnabled: true,
-            package: 'com.yumi.demo',
+            package: 'com.yumi.demo1',
         },
         web: { favicon: './assets/favicon.png' },
         plugins: [
@@ -36,9 +36,9 @@ export default {
             PLAID_SET_ACCESS_URL: process.env.EXPO_PUBLIC_PLAID_SET_ACCESS_URL,
             PLAID_API_KEY: process.env.EXPO_PUBLIC_PLAID_API_KEY,
             eas: {
-                projectId: '8af15c02-e3db-45fd-ab03-030f52c612ff',
+                "projectId": "357b311e-6cbf-4fd1-ab01-1fbc9f80fe6a"
             },
         },
-        owner: 'arseni20032',
+        owner: 'cosmodude',
     },
 };
