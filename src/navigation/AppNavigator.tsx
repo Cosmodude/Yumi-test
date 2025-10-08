@@ -13,13 +13,9 @@ import CardDetailScreen from '../screens/CardDetailScreen/CardDetailScreen';
 import ProfileScreen from '../screens/ProfileScreen/ProfileScreen';
 import CreditOnboardingScreen from '../screens/CreditOnboardingScreen/CreditOnboardingScreen';
 import VerifyWalletScreen from '../screens/CreditOnboardingScreen/VerifyWalletScreen';
-import VerifyIdentityScreen from '../screens/CreditOnboardingScreen/VerifyIdentityScreen';
 import CreditApprovalScreen from '../screens/CreditOnboardingScreen/CreditApprovalScreen';
 import OrderCardScreen from '../screens/OrderCardScreen/OrderCardScreen';
 import ZkMeWebView from '../screens/ZkMeWebView/ZkMeWebView';
-
-import VerificationScreen from '../screens/VerificationScreen/VerificationScreen';
-
 const Stack = createStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator();
 
@@ -104,20 +100,12 @@ const AppNavigator = () => {
                 <Stack.Screen name="CreateCard" component={CreateCardScreen} />
                 <Stack.Screen name="CardDetail" component={CardDetailScreen} />
                 <Stack.Screen
-                    name="Verification"
-                    component={VerificationScreen}
-                />
-                <Stack.Screen
                     name="CreditOnboarding"
                     component={CreditOnboardingScreen}
                 />
                 <Stack.Screen
                     name="CreditVerifyWallet"
                     component={VerifyWalletScreen}
-                />
-                <Stack.Screen
-                    name="CreditVerifyIdentity"
-                    component={VerifyIdentityScreen}
                 />
                 <Stack.Screen
                     name="CreditApproval"
