@@ -7,14 +7,9 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
         <SafeAreaView className="flex-1 bg-black">
             <ScrollView className="flex-1 px-4 pt-2">
                 <ProgressBar
-                    steps={[
-                        'Card Interface',
-                        'Verification',
-                        'Approval',
-                        'Payment',
-                    ]}
+                    steps={['Card Interface', 'Verification', 'Approval']}
                     currentStep={0}
-                    progressPercentage={16}
+                    progressPercentage={15}
                 />
 
                 {/* Title */}
@@ -22,14 +17,11 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
                     <Text className="text-white font-semibold text-2xl text-center mb-2">
                         Get credit card in 2 minutes — no paperwork
                     </Text>
-                    <Text className="text-white text-sm text-center">
-                        Quick zkKYC verification - no scan uploads required
-                    </Text>
                 </View>
 
                 {/* Benefits */}
                 <View className="mt-4">
-                    <BenefitItem text="Zero interest" />
+                    <BenefitItem text="Low interest" />
                     <BenefitItem text="Flexible repayment" />
                     <BenefitItem text="Collateral free" />
                 </View>
@@ -37,8 +29,8 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
 
             <ActionButtons
                 onBack={() => navigation.goBack()}
-                onNext={() => navigation.navigate('CreditVerifyIdentity')}
-                nextText="Issue Credit Card"
+                onNext={() => navigation.navigate('CreditVerifyWallet')}
+                nextText="Verification"
                 footerText="Powered by Yumi"
             />
         </SafeAreaView>

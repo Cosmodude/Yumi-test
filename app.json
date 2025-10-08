@@ -13,15 +13,27 @@
             "backgroundColor": "#ffffff"
         },
         "ios": {
-            "supportsTablet": true
+            "supportsTablet": true,
+            "bundleIdentifier": "com.anonymous.MobileCryptoCardProd"
         },
         "android": {
             "adaptiveIcon": {
                 "foregroundImage": "./assets/adaptive-icon.png",
                 "backgroundColor": "#ffffff"
             },
-            "edgeToEdgeEnabled": true
+            "edgeToEdgeEnabled": true,
+            "package": "com.anonymous.MobileCryptoCardProd"
         },
+        "plugins": [
+            [
+                "expo-build-properties",
+                {
+                    "android": {
+                        "compileSdkVersion": 35
+                    }
+                }
+            ]
+        ],
         "web": {
             "favicon": "./assets/favicon.png"
         }

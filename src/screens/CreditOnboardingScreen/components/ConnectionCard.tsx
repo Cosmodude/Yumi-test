@@ -12,6 +12,8 @@ interface ConnectionCardProps {
     connectText?: string;
     isWallet?: boolean;
     buttonColor?: string;
+    buttonTextColor?: string;
+    buttonWidth?: number;
 }
 
 const ConnectionCard: React.FC<ConnectionCardProps> = ({
@@ -22,6 +24,8 @@ const ConnectionCard: React.FC<ConnectionCardProps> = ({
     onConnect,
     connectText = 'Connect',
     buttonColor = LIME_COLOR,
+    buttonTextColor = '#000',
+    buttonWidth = 120,
 }) => {
     return (
         <View
@@ -56,11 +60,14 @@ const ConnectionCard: React.FC<ConnectionCardProps> = ({
             </View>
 
             <TouchableOpacity
-                className="rounded-xl px-4 py-2"
-                style={{ backgroundColor: buttonColor }}
+                className="rounded-xl px-4 py-2.5 items-center"
+                style={{ backgroundColor: buttonColor, width: buttonWidth }}
                 onPress={onConnect}
             >
-                <Text className="text-black text-sm font-medium">
+                <Text
+                    className="text-sm font-medium"
+                    style={{ color: buttonTextColor }}
+                >
                     {connectText}
                 </Text>
             </TouchableOpacity>

@@ -90,7 +90,7 @@ const OrderCardScreen: React.FC<any> = ({ navigation }) => {
                                 Points boost
                             </Text>
                             <Text className="text-white opacity-40 text-sm">
-                                Earn KAST points on your staked SOL
+                                Earn points on your staked SOL
                             </Text>
                         </View>
                     </View>

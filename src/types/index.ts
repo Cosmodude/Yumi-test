@@ -78,4 +78,5 @@ export type RootStackParamList = {
     CreditVerifyIdentity: undefined;
     CreditApproval: undefined;
     OrderCard: undefined;
+    ZkMe: undefined;
 };

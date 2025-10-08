@@ -72,7 +72,7 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
 
     const kastCard = {
         id: 'kast',
-        cardName: 'K Credit *3333',
+        cardName: 'Credit *3333',
         cardCategory: 'credit' as const,
         currency: 'USD',
         balance: 250, // Добавляем баланс $250
@@ -83,8 +83,9 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
         backgroundColor: '#1a1a1a',
         status: 'active' as const,
         createdAt: new Date(),
-        creditLimit: 250,
+        creditLimit: 300,
         hasGreenButton: true,
+        apy: 14,
     };
 
     const cards = hasKastCard ? [...baseCards, kastCard] : baseCards;
@@ -148,15 +149,28 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                                     onPress={() => handleCardPress(card)}
                                     className="w-full h-48 rounded-2xl overflow-hidden mb-4 shadow-2xl"
                                 >
-                                    <Image
-                                        source={
-                                            card.id === 'solana'
-                                                ? require('../../assets/SolanaCard.webp')
-                                                : require('../../assets/KastCard.webp')
-                                        }
-                                        className="w-full h-full"
-                                        resizeMode="cover"
-                                    />
+                                    <View className="w-full h-full">
+                                        <Image
+                                            source={
+                                                card.id === 'solana'
+                                                    ? require('../../assets/SolanaCard.webp')
+                                                    : require('../../assets/KastCard.webp')
+                                            }
+                                            className="w-full h-full"
+                                            resizeMode="cover"
+                                        />
+
+                                        {card.id === 'kast' && (
+                                            <View className="absolute left-4 bottom-4">
+                                                <Text className="text-white text-sm font-medium leading-5">
+                                                    {`Credit Limit 250$`}
+                                                </Text>
+                                                <Text className="text-white text-sm font-medium leading-4">
+                                                    {`APY 14%`}
+                                                </Text>
+                                            </View>
+                                        )}
+                                    </View>
                                 </TouchableOpacity>
 
                                 {/* Card Name and Type - под каждой карточкой */}
@@ -203,18 +217,6 @@ const CardsScreen: React.FC<any> = ({ navigation }) => {
                         🗂️ Add to Apple Wallet
                     </Text>
                 </TouchableOpacity>
-
-                {/* Green Button for KAST Card */}
-                {currentCard.hasGreenButton && (
-                    <TouchableOpacity
-                        className="rounded-xl p-3 items-center justify-center mx-6"
-                        style={{ backgroundColor: LIME_COLOR }}
-                    >
-                        <Text className="text-black text-base font-medium">
-                            Credit Limit 250$ APY 14%
-                        </Text>
-                    </TouchableOpacity>
-                )}
 
                 {/* Additional Options */}
                 <View className=" px-6">

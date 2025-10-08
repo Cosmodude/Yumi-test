@@ -13,12 +13,9 @@ import CardDetailScreen from '../screens/CardDetailScreen/CardDetailScreen';
 import ProfileScreen from '../screens/ProfileScreen/ProfileScreen';
 import CreditOnboardingScreen from '../screens/CreditOnboardingScreen/CreditOnboardingScreen';
 import VerifyWalletScreen from '../screens/CreditOnboardingScreen/VerifyWalletScreen';
-import VerifyIdentityScreen from '../screens/CreditOnboardingScreen/VerifyIdentityScreen';
 import CreditApprovalScreen from '../screens/CreditOnboardingScreen/CreditApprovalScreen';
 import OrderCardScreen from '../screens/OrderCardScreen/OrderCardScreen';
-
-import VerificationScreen from '../screens/VerificationScreen/VerificationScreen';
-
+import ZkMeWebView from '../screens/ZkMeWebView/ZkMeWebView';
 const Stack = createStackNavigator<RootStackParamList>();
 const Tab = createBottomTabNavigator();
 
@@ -103,10 +100,6 @@ const AppNavigator = () => {
                 <Stack.Screen name="CreateCard" component={CreateCardScreen} />
                 <Stack.Screen name="CardDetail" component={CardDetailScreen} />
                 <Stack.Screen
-                    name="Verification"
-                    component={VerificationScreen}
-                />
-                <Stack.Screen
                     name="CreditOnboarding"
                     component={CreditOnboardingScreen}
                 />
@@ -115,14 +108,14 @@ const AppNavigator = () => {
                     component={VerifyWalletScreen}
                 />
                 <Stack.Screen
-                    name="CreditVerifyIdentity"
-                    component={VerifyIdentityScreen}
-                />
-                <Stack.Screen
                     name="CreditApproval"
                     component={CreditApprovalScreen}
                 />
                 <Stack.Screen name="OrderCard" component={OrderCardScreen} />
+                <Stack.Screen
+                    name={'ZkMe' as keyof RootStackParamList}
+                    component={ZkMeWebView}
+                />
             </Stack.Navigator>
         </NavigationContainer>
     );
