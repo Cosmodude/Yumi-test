@@ -7,14 +7,9 @@ const CreditOnboardingScreen: React.FC<any> = ({ navigation }) => {
         <SafeAreaView className="flex-1 bg-black">
             <ScrollView className="flex-1 px-4 pt-2">
                 <ProgressBar
-                    steps={[
-                        'Card Interface',
-                        'Verification',
-                        'Approval',
-                        'Payment',
-                    ]}
+                    steps={['Card Interface', 'Verification', 'Approval']}
                     currentStep={0}
-                    progressPercentage={16}
+                    progressPercentage={15}
                 />
 
                 {/* Title */}

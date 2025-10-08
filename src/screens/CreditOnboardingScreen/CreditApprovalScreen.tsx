@@ -20,14 +20,9 @@ const CreditApprovalScreen: React.FC<any> = ({ navigation }) => {
         <SafeAreaView className="flex-1 bg-black">
             <View className="flex-1 px-4 pt-2">
                 <ProgressBar
-                    steps={[
-                        'Card Interface',
-                        'Verification',
-                        'Approval',
-                        'Payment',
-                    ]}
+                    steps={['Card Interface', 'Verification', 'Approval']}
                     currentStep={2}
-                    progressPercentage={70}
+                    progressPercentage={100}
                 />
 
                 <View
