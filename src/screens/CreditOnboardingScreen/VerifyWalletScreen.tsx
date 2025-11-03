@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { SafeAreaView, View, Text } from 'react-native';
 import Constants from 'expo-constants';
-import { useAppKit, useWalletInfo } from '@reown/appkit-wagmi-react-native';
-import { useAccount } from 'wagmi';
-// import { useAppKitAccount } from '@reown/appkit/react';
+import { usePrivy, useEmbeddedEthereumWallet } from '@privy-io/expo';
 import { ProgressBar, ConnectionCard, ActionButtons } from './components';
 import BankIcon from '../../components/images/BankIcon';
 import WalletIcon from '../../components/images/WalletIcon';
@@ -12,54 +10,39 @@ import { Image } from 'react-native';
 import { zkMeService } from '../../services/zkMeService';
 
 const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
-    const { open } = useAppKit();
-    const { walletInfo } = useWalletInfo();
-    const { address: wagmiAddress, isConnected } = useAccount();
+    const { user } = usePrivy();
+    const { create, wallets } = useEmbeddedEthereumWallet();
 
     const [linkToken, setLinkToken] = useState<string | null>(null);
     const [showPlaid, setShowPlaid] = useState<boolean>(false);
     const [bankConnected, setBankConnected] = useState<boolean>(false);
     const [zkConnected, setZkConnected] = useState<boolean>(false);
 
-    // Логируем адрес кошелька на экране Verification
-    useEffect(() => {
-        const raw = (
-            wagmiAddress ||
-            walletInfo?.address ||
-            walletInfo?.caipAddress ||
-            ''
-        ).toString();
-        const normalized = raw.includes(':') ? raw.split(':').pop() || '' : raw;
-        // eslint-disable-next-line no-console
-        console.log('Verification wallet address:', {
-            address: wagmiAddress || walletInfo?.address,
-            caipAddress: walletInfo?.caipAddress,
-            normalized,
-        });
-    }, [wagmiAddress, walletInfo?.address, walletInfo?.caipAddress]);
+    const walletAddress = wallets[0]?.address;
+    const walletConnected = Boolean(walletAddress);
 
+    // logging wallet address 
+    
     useEffect(() => {
-        // If wallet is connected, pass address to zkMe so it can attribute KYC
-        const address = (wagmiAddress ??
-            walletInfo?.address ??
-            walletInfo?.caipAddress ??
-            '') as string;
-        if (address) {
-            try {
-                zkMeService.setUserAddress(address);
-            } catch {}
+        if (walletAddress) {
+          console.log("Privy wallet address:", walletAddress);
+          try {
+            zkMeService.setUserAddress(walletAddress);
+          } catch {}
         }
-
-        // Subscribe to KYC finished
+      }, [walletAddress]);
+    
+      useEffect(() => {
         zkMeService.onKycFinished(({ isGrant, associatedAccount }) => {
-            setZkConnected(Boolean(isGrant));
-            if (associatedAccount) {
-                try {
-                    zkMeService.setUserAddress(associatedAccount);
-                } catch {}
-            }
+          setZkConnected(Boolean(isGrant));
+          if (associatedAccount) {
+            try {
+              zkMeService.setUserAddress(associatedAccount);
+            } catch {}
+          }
         });
-    }, [wagmiAddress, walletInfo]);
+      }, []);
+    
 
     const EXTRA = (Constants.expoConfig?.extra || {}) as {
         PLAID_CREATE_LINK_URL?: string;
@@ -93,8 +76,14 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
         }
     };
 
-    const handleWalletConnect = () => {
-        open();
+    const handlePrivyWalletConnect = async () => {
+         try {
+            if (!wallets.length) {
+                await create(); // create + login embedded wallet
+            }
+         } catch (e) {
+            console.error("privy wallet creation failed", e); 
+         } 
     };
 
     const handleZkMeConnect = () => {
@@ -106,7 +95,7 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
         }
     };
 
-    const walletConnected = Boolean(isConnected || walletInfo);
+    
     const canSkip = walletConnected && (bankConnected || zkConnected);
     const hasAnyConnection = walletConnected || bankConnected || zkConnected;
 
@@ -155,7 +144,7 @@ const VerifyWalletScreen: React.FC<any> = ({ navigation }) => {
                                 : 'Connect your wallet'
                         }
                         customIcon={<WalletIcon />}
-                        onConnect={handleWalletConnect}
+                        onConnect={handlePrivyWalletConnect}
                         isWallet={true}
                         connectText={walletConnected ? 'Connected' : 'Connect'}
                         buttonColor={walletConnected ? '#282828' : undefined}

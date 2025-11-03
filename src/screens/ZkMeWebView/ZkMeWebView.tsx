@@ -3,14 +3,14 @@ import { WebView, WebViewMessageEvent } from 'react-native-webview';
 import { API_ENDPOINTS } from '../../config/api';
 import { fetchZkMeAccessToken, zkMeService } from '../../services/zkMeService';
 import { zkMeConfig } from '../../config/zkMeConfig';
-import { useWalletInfo } from '@reown/appkit-wagmi-react-native';
+import { usePrivy } from '@privy-io/expo';
 
 type Props = {
     navigation: any;
 };
 
 const ZkMeWebView: React.FC<Props> = ({ navigation }) => {
-    const { walletInfo } = useWalletInfo();
+    const { user } = usePrivy();
     const [accessToken, setAccessToken] = useState<string | null>(null);
     const [tokenError, setTokenError] = useState<string | null>(null);
     const [widgetJs, setWidgetJs] = useState<string | null>(null);
@@ -111,10 +111,7 @@ const ZkMeWebView: React.FC<Props> = ({ navigation }) => {
         const dappName = zkMeConfig.dappName;
         const tokenUrl = API_ENDPOINTS.ZK_ME_ACCESS_TOKEN;
         const fromHook = (
-            walletInfo?.address ||
-            walletInfo?.caipAddress ||
-            ''
-        ).toString();
+            (user?.linked_accounts?.find((acc: any) => acc.type === 'wallet') as any)?.address || '').toString();
         const normalizedFromHook = fromHook.includes(':')
             ? fromHook.split(':').pop() || ''
             : fromHook;
@@ -379,8 +376,7 @@ import zkmelabswidget from 'https://cdn.jsdelivr.net/npm/@zkmelabs/widget@0.3.6/
         tokenError,
         widgetJs,
         widgetCss,
-        walletInfo?.address,
-        walletInfo?.caipAddress,
+        user?.linked_accounts,
     ]);
 
     const onMessage = (e: WebViewMessageEvent) => {
