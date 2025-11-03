@@ -12,6 +12,7 @@ const queryClient = new QueryClient();
 // projectId at https://dashboard.privy.io 
 
 const privyAppId = process.env.EXPO_PUBLIC_PRIVY_APP_ID as string;
+const privyClientId = process.env.EXPO_PUBLIC_PRIVY_CLIENT_ID as string;
 
 
 // Clear kast status on start
@@ -25,10 +26,16 @@ export default function App() {
     useEffect(() => {
         clearKastCardStatus();
     }, []);
-
-    // privy connect
     return (
-        <PrivyProvider appId={privyAppId}>
+        <PrivyProvider 
+            appId={privyAppId} 
+            clientId={privyClientId}
+            config={{
+             
+                // mfa: {
+                //     relyingParty: 'https://your-domain.com'
+                // }
+            }}>
             <QueryClientProvider client={queryClient}>
                 <SafeAreaProvider>
                     <AppNavigator />

@@ -25,3 +25,14 @@ if (typeof global !== 'undefined' && !global.import) {
         },
     };
 }
+
+// Polyfill для Buffer, если нужно
+import { Buffer } from 'buffer';
+if (typeof global !== 'undefined') {
+    global.Buffer = Buffer;
+}
+
+// Polyfill для process, если нужно
+if (typeof global !== 'undefined' && !global.process) {
+    global.process = require('process/browser');
+}
