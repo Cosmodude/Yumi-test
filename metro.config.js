@@ -1,14 +1,12 @@
+const { getDefaultConfig } = require('expo/metro-config');
 const path = require('path');
 
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
 
-// Добавляем резолверы для Node.js модулей
 config.resolver = {
   ...config.resolver,
-  // Кастомный resolve request для jose - форсируем использование browser версии
   resolveRequest: (context, moduleName, platform) => {
-    // Если это jose, используем browser версию напрямую
     if (moduleName === 'jose') {
       const browserPath = path.resolve(__dirname, 'node_modules', 'jose', 'dist', 'browser', 'index.js');
       return {
